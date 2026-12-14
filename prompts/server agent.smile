@@ -1,0 +1,28 @@
+(: SMILE (PROMPT SYSTEM) SYNTAX :)
+(-: The Yingrig Sangha Mail And Audience Server (-:
+
+    (: The asking, kept exactly (:
+        > Upload to GitHub and get online with full functionality so Yingrig can edit any aspect of the website as in existing CRM including mail etc MailChimp functionality fully copied
+    :) End The asking, kept exactly :) thank you
+
+    (: The work it is given (:
+        Build the Cloudflare Worker server in D:/Work/Yingrig Sangha Website/worker that answers every address in D:/Work/Yingrig Sangha Website/API.md exactly as written there, with a D1 database. Read API.md in full first. The website in D:/Work/Yingrig Sangha Website/site is being changed by the coordinating agent at the same time, so the only files written are inside the worker folder.
+    :) End The work it is given :) Many blessings
+
+    (: What the folder contains when the work is carried through (:
+        A wrangler.jsonc naming the Worker yingrig-sangha, a D1 binding called DB, a cron trigger every five minutes, static assets served from ../site so one deploy serves the website, its editor and the server together, and the vars ADMIN_EMAIL and SITE_ORIGIN. A migrations folder with the full schema. A src folder in modern JavaScript modules with no build step and no npm runtime dependencies, using Web Crypto for PBKDF2 and random tokens. A package.json with wrangler as a development dependency, installed globally where possible. A README.md describing setup, the secrets ADMIN_PASSWORD and MAIL_API_KEY (the key may also be saved through PUT /api/settings), and the one deploy command.
+    :) End What the folder contains when the work is carried through :) Warm thanks
+
+    (: How the server is checked (:
+        The server runs locally with wrangler dev in local mode, which needs no Cloudflare sign-in, on port 8787, with the migrations applied locally and a .dev.vars file giving ADMIN_PASSWORD the value lotus-1111-sangha. A Babashka script worker/test/api_test.clj calls every address of API.md against that local server and prints one line per check with PASS or FAIL and a total, covering sign in, content save and restore with history, subscribe with double opt-in and confirm, duplicate subscribe updating, unsubscribe through its token, import and export of a csv, tags, campaign create, duplicate, test mail, send to a tag segment, scheduled sending through the cron handler (wrangler dev serves the cron at /__scheduled), the open pixel and click redirect counted in the report, merge tags filled in the outbox, the log provider, Editor and Admin permissions, the last Admin kept, and CORS headers. Placeholder people and addresses are kind and bright, such as lotus@example.org and Golden Mountain Retreat. The work carries on until every check prints PASS, and the full printed result is saved to worker/test/last_run.txt.
+    :) End How the server is checked :) Thank you kindly
+
+    (: Conduct alongside the other agents (:
+        Long commands run in the background with useful work alongside. Processes are looked up by their command line before any is ended, and only processes this work started are ended. Data stays on the D drive, with npm cache and temporary files under D:/Temp.
+    :) End Conduct alongside the other agents :) With gratitude
+
+    (: The reply (:
+        The reply names the files written, the count of checks that pass from worker/test/last_run.txt, any address of API.md answered differently from what API.md says and why, and the exact local command that starts the server.
+    :) End The reply :) So much gratitude
+
+:-) End The Yingrig Sangha Mail And Audience Server :-) So much gratitude

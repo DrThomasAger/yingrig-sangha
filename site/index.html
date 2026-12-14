@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bar-ché Dorje &amp; the Yingrig Sangha · Ling Gesar &amp; Non-Monastic Vajrayana</title>
+  <meta name="description" content="Archival website and CMS for Lama Bar-ché Dorje (Yingrig) and the Yingrig Sangha — authentic Tibetan Buddhist tradition, Ling Gesar warriorship, and non-monastic ngakpa practice." />
+
+  <!-- Fonts: EB Garamond (editorial), Noto Serif Tibetan (script), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+Tibetan:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style id="base-theme-styles">
+    :root {
+      --bg-paper: #f6f3ec;
+      --bg-linen: #ede7da;
+      --text-ink: #1e1b18;
+      --text-slate: #58524a;
+      --accent-maroon: #6b1e1c;
+      --accent-maroon-dark: #521514;
+      --accent-brass: #87652c;
+      --border-hairline: #d8cfc0;
+      --font-heading: 'EB Garamond', Georgia, serif;
+      --font-body: 'EB Garamond', Georgia, serif;
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-tibetan: 'Noto Serif Tibetan', serif;
+      --base-size: 17px;
+      --radius: 3px;
+    }
+
+    html { font-size: var(--base-size); }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: var(--font-heading); }
+    .font-ui { font-family: var(--font-ui); }
+    .font-tibetan { font-family: var(--font-tibetan); }
+
+    .bg-paper { background-color: var(--bg-paper); }
+    .bg-linen { background-color: var(--bg-linen); }
+    .text-ink { color: var(--text-ink); }
+    .text-slate { color: var(--text-slate); }
+    .text-maroon { color: var(--accent-maroon); }
+    .bg-maroon { background-color: var(--accent-maroon); }
+    .border-maroon { border-color: var(--accent-maroon); }
+    .text-brass { color: var(--accent-brass); }
+    .border-hairline { border-color: var(--border-hairline); }
+    .rounded-theme { border-radius: var(--radius); }
+
+    /* Conventional GUI Buttons (min 44px touch target) */
+    .btn-gui {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: var(--radius);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sm { min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.72rem; }
+    .btn-primary {
+      background-color: var(--accent-maroon);
+      color: #f6f3ec;
+      border: 1px solid var(--accent-maroon);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-maroon-dark);
+      border-color: var(--accent-maroon-dark);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-ink);
+      border: 1px solid var(--border-hairline);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+    .btn-danger {
+      background-color: transparent;
+      color: #991b1b;
+      border: 1px solid #f5c2c2;
+    }
+    .btn-danger:hover {
+      background-color: #fef2f2;
+      border-color: #991b1b;
+    }
+
+    .archival-frame {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius);
+    }
+
+    .nav-link {
+      position: relative;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-maroon);
+      transition: width 0.2s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .timestamp-btn.active-ts {
+      background-color: var(--accent-maroon);
+      color: #f6f3ec;
+      border-color: var(--accent-maroon);
+    }
+    .timestamp-btn.active-ts .ts-time { color: #f6f3ec; }
+
+    /* Article Reader Typography */
+    .article-prose h2 { font-size: 1.5rem; font-weight: 500; margin: 1.25rem 0 0.5rem; color: var(--text-ink); }
+    .article-prose h3 { font-size: 1.2rem; font-weight: 500; margin: 1rem 0 0.4rem; color: var(--text-ink); }
+    .article-prose p { margin-bottom: 0.9rem; line-height: 1.75; }
+    .article-prose blockquote {
+      border-left: 2px solid var(--accent-maroon);
+      padding-left: 1rem;
+      font-style: italic;
+      margin: 1rem 0;
+      color: var(--text-ink);
+    }
+    .article-prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.9rem; }
+    .article-prose a { color: var(--accent-maroon); text-decoration: underline; }
+    .article-prose .tibetan-inline { font-family: var(--font-tibetan); color: var(--accent-maroon); font-size: 1.05em; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-paper); }
+    ::-webkit-scrollbar-thumb { background: var(--border-hairline); border-radius: 4px; }
+  </style>
+  <!-- Dynamic Custom CSS injected from Admin Styles -->
+  <style id="custom-cms-css"></style>
+</head>
+<body>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- ====================================================================== -->
+  <!-- PART 1: PUBLIC ARCHIVAL WEBSITE                                        -->
+  <!-- ====================================================================== -->
+  <div id="public-app" class="min-h-screen flex flex-col">
+    <!-- Sticky Header -->
+    <header id="top" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-3">
+          <a href="#top" class="flex items-baseline gap-2.5 shrink-0 min-h-[44px] items-center">
+            <span id="header-tibetan" class="font-tibetan text-base sm:text-lg text-maroon">དབྱིངས་རིག</span>
+            <span id="header-title" class="font-heading text-lg sm:text-xl font-medium tracking-tight text-ink">Yingrig Sangha</span>
+          </a>
+
+          <!-- Dynamic Desktop Navigation -->
+          <nav id="desktop-nav" class="hidden xl:flex items-center gap-4 font-ui text-[11px] font-medium tracking-[0.08em] uppercase text-slate"></nav>
+
+          <!-- Header Actions -->
+          <div class="flex items-center gap-2">
+            <a href="#sec-mailing" class="hidden sm:inline-flex btn-gui btn-primary !min-h-[38px] !px-3.5 text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Join Mailing List</span>
+            </a>
+            <button type="button" onclick="openAdminPanel()" class="btn-gui btn-secondary !min-h-[38px] !px-3 text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>Admin</span>
+            </button>
+            <button type="button" id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="xl:hidden btn-gui btn-secondary !min-h-[38px] !px-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-Out Drawer -->
+    <div id="mobile-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/50 xl:hidden" onclick="closeMobileDrawer()">
+      <aside class="w-72 max-w-[85vw] h-full bg-paper border-r border-hairline p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-hairline mb-4">
+            <span class="font-heading text-lg font-medium text-ink">Navigation</span>
+            <button type="button" onclick="closeMobileDrawer()" class="btn-gui btn-secondary btn-sm" aria-label="Close">Close</button>
+          </div>
+          <nav id="mobile-nav" class="flex flex-col gap-0.5 font-ui text-xs uppercase tracking-[0.09em] text-slate"></nav>
+        </div>
+        <div class="pt-4 border-t border-hairline space-y-2">
+          <a href="#sec-mailing" onclick="closeMobileDrawer()" class="btn-gui btn-primary w-full">Join Mailing List</a>
+          <button type="button" onclick="closeMobileDrawer(); openAdminPanel();" class="btn-gui btn-secondary w-full">Admin Panel</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Dynamic Public Sections Container -->
+    <main id="public-sections" class="flex-1"></main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-paper border-t border-hairline text-slate">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-hairline">
+          <div class="md:col-span-5">
+            <p class="font-tibetan text-base text-maroon">དབྱིངས་རིག ༔ གླིང་གེ་སར།</p>
+            <p class="font-heading text-xl text-ink mt-1">Bar-ché Dorje &amp; the Yingrig Sangha</p>
+            <p class="text-sm text-slate leading-relaxed mt-2">
+              Non-monastic Tibetan Buddhist practice, Ling Gesar warriorship transmission, and Dzogchen in Northern Europe and online.
+            </p>
+          </div>
+          <div class="md:col-span-7">
+            <p class="font-ui text-[10px] font-semibold tracking-[0.14em] uppercase text-ink mb-2">Archival Media &amp; Editorial Policy</p>
+            <p class="font-ui text-[11px] leading-relaxed text-slate">
+              All documentary photographs and historical artworks are sourced from Wikimedia Commons under public domain or Creative Commons licenses (Andreas Gruschke, Hana Cincerova, Wellcome Collection, Gaurav Dhwaj Khadka, Bernard Gagnon). No AI-generated imagery or fabricated dharma texts are published on this site.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-ui text-[11px] text-slate">
+          <p>&copy; <span id="footer-year">2026</span> Yingrig Sangha · Archival Edition</p>
+          <div class="flex items-center gap-4">
+            <button type="button" onclick="openAdminPanel()" class="hover:text-maroon underline">Admin</button>
+            <a href="https://www.guruviking.com" target="_blank" rel="noopener noreferrer" class="hover:text-maroon">Guru Viking ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== PUBLIC MODALS ==================== -->
+  <!-- Article Reader Modal -->
+  <div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true">
+    <div class="bg-paper border border-hairline rounded-theme max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-hairline bg-linen">
+        <span id="reader-category" class="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-maroon">Article</span>
+        <button type="button" onclick="closeArticleReader()" class="btn-gui btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="reader-body" class="p-6 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Archival Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-4 sm:p-8" role="dialog" aria-modal="true">
+    <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 btn-gui btn-sm !bg-white/10 !text-white !border-white/25">Close</button>
+    <button type="button" onclick="stepLightbox(-1)" aria-label="Previous Image" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 btn-gui !bg-white/10 !text-white !border-white/25 !px-3">‹</button>
+    <button type="button" onclick="stepLightbox(1)" aria-label="Next Image" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 btn-gui !bg-white/10 !text-white !border-white/25 !px-3">›</button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lb-img" src="" alt="" class="max-h-[72vh] w-auto object-contain border border-white/20" />
+      <div class="mt-4 text-center max-w-2xl">
+        <p id="lb-title" class="font-heading text-xl text-white"></p>
+        <p id="lb-caption" class="font-ui text-xs text-white/75 mt-1"></p>
+        <p id="lb-counter" class="font-ui text-[10px] uppercase tracking-widest text-white/50 mt-2"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Registration / Inquiry Modal -->
+  <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true">
+    <div class="bg-paper border border-hairline rounded-theme max-w-md w-full p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-maroon">Retreat &amp; Event Inquiry</p>
+          <h3 id="inq-title" class="font-heading text-2xl text-ink mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="closeInquiryModal()" class="btn-gui btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="inquiry-form" class="space-y-3.5">
+        <div>
+          <label for="inq-name" class="block font-ui text-xs font-medium text-slate mb-1">Full Name *</label>
+          <input id="inq-name" type="text" required class="w-full font-ui text-sm px-3.5 py-2.5 min-h-[44px] bg-paper border border-hairline rounded-theme text-ink focus:outline-none focus:border-maroon" />
+        </div>
+        <div>
+          <label for="inq-email" class="block font-ui text-xs font-medium text-slate mb-1">Email Address *</label>
+          <input id="inq-email" type="email" required class="w-full font-ui text-sm px-3.5 py-2.5 min-h-[44px] bg-paper border border-hairline rounded-theme text-ink focus:outline-none focus:border-maroon" />
+        </div>
+        <div>
+          <label for="inq-note" class="block font-ui text-xs font-medium text-slate mb-1">Practice Background / Note</label>
+          <textarea id="inq-note" rows="3" class="w-full font-ui text-sm px-3.5 py-2.5 bg-paper border border-hairline rounded-theme text-ink focus:outline-none focus:border-maroon"></textarea>
+        </div>
+        <button type="submit" class="btn-gui btn-primary w-full">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- PART 2: FULL ADMIN PANEL (CMS)                                         -->
+  <!-- ====================================================================== -->
+  <div id="admin-app" class="hidden min-h-screen bg-[#f3f1ec] font-ui text-ink">
+
+    <!-- AUTHENTICATION GATE -->
+    <div id="admin-auth-gate" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white border border-hairline rounded-theme max-w-md w-full p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="font-tibetan text-sm text-maroon">དབྱིངས་རིག</p>
+            <h1 class="font-heading text-2xl font-medium text-ink">Yingrig CMS Sign In</h1>
+          </div>
+          <button type="button" onclick="closeAdminPanel()" class="btn-gui btn-secondary btn-sm">View Live Site</button>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-medium text-slate mb-1">Email Address</label>
+            <input id="login-email" type="email" required placeholder="admin@yingrig.org" class="w-full text-sm px-3.5 py-2.5 min-h-[44px] border border-hairline rounded-theme focus:outline-none focus:border-maroon" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-medium text-slate mb-1">Password</label>
+            <input id="login-password" type="password" required placeholder="••••••••••••" class="w-full text-sm px-3.5 py-2.5 min-h-[44px] border border-hairline rounded-theme focus:outline-none focus:border-maroon" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-red-800 bg-red-50 border border-red-200 px-3 py-2 rounded-theme"></p>
+          <button type="submit" class="btn-gui btn-primary w-full">Sign In</button>
+        </form>
+
+        <div class="relative my-5 text-center">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-hairline"></div></div>
+          <span class="relative bg-white px-3 text-[11px] uppercase tracking-wider text-slate">Or use device passkey</span>
+        </div>
+
+        <button type="button" onclick="signInWithPasskey()" class="btn-gui btn-secondary w-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          <span>Sign in with Passkey</span>
+        </button>
+        <p id="passkey-login-status" class="hidden mt-2.5 text-xs text-slate bg-linen p-3 rounded-theme border border-hairline"></p>
+
+        <!-- Demo Accounts Helper Box -->
+        <div class="mt-6 border border-hairline rounded-theme bg-[#faf8f4] p-4 text-xs space-y-2.5">
+          <p class="font-semibold text-ink uppercase tracking-wider text-[10px]">Demo Accounts (SHA-256 Auth)</p>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-medium text-ink">admin@yingrig.org <span class="text-maroon">(Admin)</span></p>
+              <p class="text-slate"><code>YingrigAdmin2026!</code></p>
+            </div>
+            <button type="button" onclick="fillDemoLogin('admin@yingrig.org','YingrigAdmin2026!')" class="btn-gui btn-secondary btn-sm">Fill</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-hairline">
+            <div>
+              <p class="font-medium text-ink">editor@yingrig.org <span class="text-brass">(Editor)</span></p>
+              <p class="text-slate"><code>YingrigEditor2026!</code></p>
+            </div>
+            <button type="button" onclick="fillDemoLogin('editor@yingrig.org','YingrigEditor2026!')" class="btn-gui btn-secondary btn-sm">Fill</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATED WORKSPACE -->
+    <div id="admin-workspace" class="hidden min-h-screen flex flex-col lg:flex-row">
+      <!-- Mobile Admin Header -->
+      <div class="lg:hidden sticky top-0 z-30 bg-white border-b border-hairline px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleAdminSidebar()" class="btn-gui btn-secondary btn-sm" aria-label="Menu">Menu</button>
+          <span class="font-heading text-lg font-medium">Yingrig CMS</span>
+        </div>
+        <button type="button" onclick="closeAdminPanel()" class="btn-gui btn-secondary btn-sm">View Live Site</button>
+      </div>
+
+      <!-- Admin Sidebar -->
+      <aside id="admin-sidebar" class="hidden lg:flex flex-col w-64 shrink-0 bg-white border-r border-hairline min-h-screen p-4 justify-between">
+        <div>
+          <div class="pb-4 mb-4 border-b border-hairline">
+            <p class="font-tibetan text-sm text-maroon">དབྱིངས་རིག</p>
+            <h2 class="font-heading text-xl font-medium text-ink">Yingrig CMS</h2>
+            <p id="admin-current-user" class="text-[11px] text-slate mt-1 truncate"></p>
+            <p id="admin-sync-badge" class="text-[10px] text-brass mt-1 uppercase tracking-wider">Storage: Local</p>
+          </div>
+          <nav class="space-y-1">
+            <button type="button" data-tab="dashboard" onclick="switchAdminTab('dashboard')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Dashboard</span></button>
+            <button type="button" data-tab="articles" onclick="switchAdminTab('articles')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Articles &amp; Teachings</span></button>
+            <button type="button" data-tab="pages" onclick="switchAdminTab('pages')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Pages &amp; Content</span></button>
+            <button type="button" data-tab="media" onclick="switchAdminTab('media')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Media Library</span></button>
+            <button type="button" data-tab="styles" onclick="switchAdminTab('styles')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Styles &amp; Theme</span></button>
+            <button type="button" data-tab="mailing" onclick="switchAdminTab('mailing')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Audience</span></button>
+          <button type="button" data-tab="campaigns" onclick="switchAdminTab('campaigns')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Campaigns</span></button>
+          <button type="button" data-tab="mailsettings" onclick="switchAdminTab('mailsettings')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Mail &amp; Publishing</span></button>
+            <button type="button" data-tab="users" onclick="switchAdminTab('users')" class="admin-nav-btn w-full btn-gui !justify-start"><span>Users &amp; Security</span></button>
+          </nav>
+        </div>
+
+        <div class="pt-4 border-t border-hairline space-y-2">
+          <button type="button" onclick="closeAdminPanel()" class="btn-gui btn-secondary w-full">View Live Site</button>
+          <button type="button" onclick="signOutAdmin()" class="btn-gui btn-danger w-full">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Admin Main View -->
+      <main id="admin-main" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full overflow-x-hidden"></main>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- APPLICATION LOGIC, SHA-256 AUTH, WEBAUTHN & FIRESTORE PERSISTENCE      -->
+  <!-- ====================================================================== -->
+  <script src="config.js"></script>
+  <script type="module">
+    // The Canvas preview's Firebase storage is replaced by the Yingrig Sangha server (worker/ and API.md).
+
+    const STORAGE_KEY = 'yingrig_sangha_cms_v3';
+    const SESSION_KEY = 'yingrig_sangha_admin_session_v3';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yingrig-sangha-cms';
+
+    let fbDb = null;
+    let fbAuth = null;
+    let fbUser = null;
+    let syncStatus = 'Local Storage';
+
+    // ==================== CRYPTO HELPER (SHA-256) ====================
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // ==================== DEFAULT ARCHIVAL STATE ====================
+    const DEFAULT_STATE = {
+      styles: {
+        bgPaper: '#f6f3ec',
+        bgLinen: '#ede7da',
+        textInk: '#1e1b18',
+        accentMaroon: '#6b1e1c',
+        accentBrass: '#87652c',
+        fontHeading: "'EB Garamond', Georgia, serif",
+        fontBody: "'EB Garamond', Georgia, serif",
+        baseSize: 17,
+        radius: 3,
+        customCss: ''
+      },
+      sections: [
+        { id: 'hero', label: 'Overview', visible: true },
+        { id: 'vision', label: 'Vision & Mission', visible: true },
+        { id: 'lineage', label: 'Teachers & Lineage', visible: true },
+        { id: 'recordings', label: 'Recordings & Articles', visible: true },
+        { id: 'gallery', label: 'Archival Gallery', visible: true },
+        { id: 'witnesses', label: 'Witness Quotes', visible: true },
+        { id: 'events', label: 'Events & Retreats', visible: true },
+        { id: 'sangha', label: 'Sangha Directory', visible: true },
+        { id: 'mailing', label: 'Mailing List', visible: true }
+      ],
+      content: {
+        siteTitle: 'Yingrig Sangha',
+        siteTibetan: 'དབྱིངས་རིག',
+        heroTibetan: 'དབྱིངས་རིག ༔ གླིང་གེ་སར།',
+        heroKicker: 'Non-Monastic Vajrayana · Dzogchen · Ling Gesar Transmission',
+        heroTitle: 'Bar-ché Dorje & the Yingrig Sangha',
+        heroLead: 'A non-monastic householder community (gö-kar chang-lo’i dé) rooted in authentic Tibetan Buddhist practice, the Ling Gesar warriorship transmission, and the direct integration of Dzogchen awareness (dbyings rig) into ordinary life.',
+        heroBody: 'Guided by Dutch Lama and martial artist Bar-ché Dorje (formerly known online as yingrig / barch3n) alongside Lama Mé-sèl Gyalmo, the Sangha gathers in Finland, the Netherlands, across Europe, and online.',
+        heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_Gruschke.jpg',
+        heroImageCaption: 'Traditional Tibetan mural depicting King Gesar of Ling. Photo: Andreas Gruschke, 2003.',
+        visionTitle: 'Ordinary Life as the Ground of Awakening',
+        visionIntro: 'The non-monastic ngakpa tradition does not withdraw from family, work, or society. It works directly with the raw material of human life—emotion, physicality, responsibility, and clarity—without pretension or theatricality.',
+        teachersTitle: 'Lama Bar-ché Dorje & Lama Mé-sèl Gyalmo',
+        teacher1Name: 'Lama Bar-ché Dorje (Yingrig)',
+        teacher1Bio: 'A Dutch Lama and martial artist whose path began in the Netherlands with early Catholic roots, Indonesian Pencak Silat instruction, and study of Kebatinan. He trained under Ngak’chang Rinpoche in the Aro gTér lineage, spent formative time in Nepal with the wandering ngakpa Kyabjé Künzang Dorje Rinpoche—receiving Ling Gesar robes and implements—and teaches Gar-tak, sKu-mNyé, and non-monastic Dzogchen.',
+        teacher2Name: 'Lama Mé-sèl Gyalmo',
+        teacher2Bio: 'Partner and co-teacher alongside Bar-ché Dorje in Finland and across Europe. Together they have guided householder students in Northern Europe and named the Finnish archipelago practice sanctuary Long’ying ö-ché (the vast dimension of expansive clear light).'
+      },
+      lineage: [
+        { id: 'lin-1', era: 'Epic & Terma Root', title: 'King Gesar of Ling (གླིང་གེ་སར།)', summary: 'Revered in Tibetan Buddhism as an enlightened warrior-king, protector, and emanation of Padmasambhava embodying fearless compassion.' },
+        { id: 'lin-2', era: '19th–20th Century', title: 'Rang-rig Togden & Khyungchen Aro Lingma (1886–1923)', summary: 'Visionary non-monastic masters of the Kham ngakpa tradition associated with the Ling Gesar warriorship teachings and the Aro gTér.' },
+        { id: 'lin-3', era: 'Nepal · Living Transmission', title: 'Kyabjé Künzang Dorje Rinpoche', summary: 'Wandering ngakpa master in Nepal known for his direct, wrathful compassion, with whom Bar-ché Dorje spent formative years and received Ling Gesar robes and implements.' },
+        { id: 'lin-4', era: 'Contemporary Householder Sangha', title: 'Yingrig Sangha (Finland, Netherlands & Online)', summary: 'A grounded Northern European and international householder community dedicated to unadorned Vajrayana and Dzogchen practice.' }
+      ],
+      articles: [
+        {
+          id: 'art-aro-excerpt',
+          title: 'On the Iconography of Rang-rig Togden & the Gö-kar Chang-lo’i Dé',
+          author: 'Naljorpa Bar-ché Dorje',
+          date: '2019-11-12',
+          category: 'Archival Excerpt',
+          status: 'Published',
+          coverImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Padmasambhava_with_Rainbow_Body_-_19th_century_Tibetan_thangka.jpg',
+          body: '<blockquote>“This special appearance is characteristic of the gö-kar chang-lo’i dé...”</blockquote><p>Published in the <em>Aro Encyclopaedia</em>, this archival note by Bar-ché Dorje addresses the traditional iconography of Rang-rig Togden and the visual hallmarks of the white-robed, uncut-hair ngakpa lineage.</p><p><strong>Archival Notice:</strong> Additional written teachings and transcripts are reserved for Lama Bar-ché Dorje to publish directly via the Admin Panel.</p>'
+        },
+        {
+          id: 'art-gv-21',
+          title: 'Guru Viking Podcast Ep. 21: The Dutch Lama — Chapter Guide',
+          author: 'Archival Record',
+          date: '2019-12-23',
+          category: 'Recorded Teaching',
+          status: 'Published',
+          coverImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Stupa_and_Butter_Lamp.jpg',
+          body: '<p>In this conversation with Steve James, Bar-ché Dorje discusses his early background in Catholicism and martial arts, Pencak Silat and Kebatinan, his training in Tibetan Buddhism, his time in Nepal with Kyabjé Künzang Dorje Rinpoche, and the Ling Gesar Terma of warriorship.</p>'
+        },
+        {
+          id: 'art-gv-36',
+          title: 'Guru Viking Podcast Ep. 36: Practice in Times of Uncertainty',
+          author: 'Archival Record',
+          date: '2020-03-21',
+          category: 'Recorded Teaching',
+          status: 'Published',
+          coverImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Guru_Lhakhang_Monastery,_Boudhanath.jpg',
+          body: '<p>Recorded in March 2020, Bar-ché Dorje shares grounded, practical guidance for working with fear and isolation, discusses mantra accumulation, and sings the Yeshe Tsogyal Mantra.</p>'
+        }
+      ],
+      media: [
+        { id: 'med-1', title: 'Traditional Tibetan Mural of King Gesar of Ling', category: 'Ling Gesar', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_Gruschke.jpg', caption: 'Traditional Tibetan wall painting depicting King Gesar of Ling.', attribution: 'Andreas Gruschke, 2003 · Wikimedia Commons' },
+        { id: 'med-2', title: 'Statue of King Gesar, Tawo Town, Golok, Tibet', category: 'Ling Gesar', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_King_Gesar_(cropped).JPG', caption: 'Statue of King Gesar in Tawo town, Machen County, Golok, Tibet.', attribution: 'Hana Cincerova, 2013 · Wikimedia Commons' },
+        { id: 'med-3', title: 'Gesar of Ling Riding a Deer (Historical Distemper Painting)', category: 'Ling Gesar', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_of_Ling_riding_a_deer._Distemper_painting._Wellcome_L0040371.jpg', caption: 'Historical Tibetan distemper painting of Gesar of Ling.', attribution: 'Wellcome Collection L0040371 · CC BY 4.0' },
+        { id: 'med-4', title: 'Padmasambhava with Rainbow Body (19th-Century Thangka)', category: 'Nepal & Lineage', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Padmasambhava_with_Rainbow_Body_-_19th_century_Tibetan_thangka.jpg', caption: '19th-century Tibetan thangka depicting Padmasambhava (Guru Rinpoche).', attribution: 'Public Domain · Wikimedia Commons' },
+        { id: 'med-5', title: 'Boudhanath Stupa and Butter Lamp Offering, Kathmandu', category: 'Nepal & Lineage', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Stupa_and_Butter_Lamp.jpg', caption: 'Boudhanath Stupa and butter lamp offering, Kathmandu, Nepal.', attribution: 'Gaurav Dhwaj Khadka, 2022 · Wikimedia Commons' },
+        { id: 'med-6', title: 'Guru Lhakhang Monastery, Boudhanath, Kathmandu', category: 'Nepal & Lineage', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Guru_Lhakhang_Monastery,_Boudhanath.jpg', caption: 'Guru Lhakhang Monastery at Boudhanath, Kathmandu, Nepal.', attribution: 'Bernard Gagnon, 2018 · Wikimedia Commons' },
+        { id: 'med-7', title: 'Drak Yerpa, Tibet — Gesar’s Arrow Holes (1993)', category: 'Sacred Sites', url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gesar's_arrow_holes,_Yerpa_1993.JPG", caption: 'Sacred rock formation known as Gesar’s arrow holes at Drak Yerpa, Tibet.', attribution: 'Documentary photograph, 1993 · Wikimedia Commons' }
+      ],
+      witnesses: [
+        { id: 'wit-1', meta: 'Student Testimony · Finland · July 7, 2020', quote: '“The island is called Long’ying ö-ché — the vast dimension of expansive clear light — named by my teachers, Mé-sèl Gyalmo and Bar-ché Dorje. Quite a name, but amazingly true. The island has some wonderful qualities that support my buddhist practice.”', source: 'Rang bZhin · fysioacusa.fi' },
+        { id: 'wit-2', meta: 'Podcast Introduction · Dec 2019 & Mar 2020', quote: '“Bar-ché Dorje, a Dutch Lama in the Aro gTer tradition of Tibetan Buddhism... We hear stories of the infamous wrathful teaching style of the wandering Ngakpa Kunzang Dorje Rinpoche, with whom Bar-ché Dorje spent a great deal of time in Nepal.”', source: 'Steve James · Guru Viking Podcast' },
+        { id: 'wit-3', meta: 'Journal Record · Vol. 12.1, 2026', quote: 'Documents Bar-ché Dorjé’s background as a teacher of Indonesian Pencak Silat and records his receipt of Ling Gésar robes and implements directly from Kyabjé Künzang Dorje Rinpoche.', source: 'The Arrow Journal · arrow-journal.org' },
+        { id: 'wit-4', meta: 'Lineage Master in Nepal · Wisdom Eccentrics', quote: '“Vajrayana is not ordinary and so ordinary language cannot be used. Vajrayana is the poetry of existence.”', source: 'Kyabjé Künzang Dorje Rinpoche' }
+      ],
+      events: [
+        { id: 'evt-1', title: 'Long’ying ö-ché Island Practice', region: 'Finland', date: 'Dates to be confirmed', location: 'Finnish Archipelago', description: 'Quiet residential meditation and yogic practice on the Finnish island named by Mé-sèl Gyalmo and Bar-ché Dorje.' },
+        { id: 'evt-2', title: 'Netherlands & European Gathering', region: 'Netherlands', date: 'Dates to be confirmed', location: 'Amsterdam / Utrecht, Netherlands', description: 'Weekend in-person teaching, direct Q&A, and embodied martial/yogic practice (sKu-mNyé and Gar-tak).' },
+        { id: 'evt-3', title: 'Monthly Online Practice & Study', region: 'Online Europe', date: 'Monthly · Schedule TBA', location: 'Live Online', description: 'Regular online sitting, mantra recitation, and open discussion connecting Sangha members across Europe and abroad.' }
+      ],
+      sangha: [
+        { id: 'sng-1', name: 'Helsinki & Archipelago Practice Group', region: 'Finland', role: 'Regional Hub', description: 'Householder practitioners gathering in Southern Finland and seasonally at Long’ying ö-ché.' },
+        { id: 'sng-2', name: 'Amsterdam & Utrecht Study Circle', region: 'Netherlands', role: 'Regional Hub', description: 'Dutch practitioners meeting for silent sitting, Ling Gesar study, and embodied movement practice.' },
+        { id: 'sng-3', name: 'European Online Sangha', region: 'Online Europe', role: 'Online Circle', description: 'Connecting students across Germany, UK, Scandinavia, and North America for monthly live practice.' }
+      ],
+      subscribers: [
+        { id: 'sub-1', name: 'Matti Korhonen', email: 'matti.example@helsinki.fi', interests: ['Retreats & Events', 'Sangha Updates'], consent: true, subscribedAt: '2026-11-14T10:15:00Z' },
+        { id: 'sub-2', name: 'Anouk van der Berg', email: 'anouk.example@amsterdam.nl', interests: ['Teachings & Recordings', 'Ling Gesar Study'], consent: true, subscribedAt: '2026-12-02T14:40:00Z' }
+      ],
+      inquiries: [],
+      mailingWebhookUrl: '',
+      users: [], // populated with SHA-256 hashes on boot
+      activityLog: [
+        { time: new Date().toISOString(), text: 'Archival CMS initialized.' }
+      ]
+    };
+
+    const RECORDINGS = [
+      {
+        id: 'MD5JmqGH3AY',
+        title: 'Ep. 21: The Dutch Lama — Bar-ché Dorje',
+        meta: 'Guru Viking Podcast · December 23, 2019',
+        chapters: [
+          { time: '01:40', sec: 100, label: 'Early experiences in Catholicism and martial arts' },
+          { time: '04:00', sec: 240, label: 'Exploring the esoteric Javanese tradition of Kebatinan' },
+          { time: '10:00', sec: 600, label: 'Encountering Tibetan Buddhism and Ngak’chang Rinpoche' },
+          { time: '27:45', sec: 1665, label: 'Personal practice & the Ling Gesar Terma of warriorship' },
+          { time: '39:29', sec: 2369, label: 'Stories of the wrathful teaching style of Kunzang Dorje Rinpoche' },
+          { time: '1:02:30', sec: 3750, label: 'Becoming ordained as a Lama and receiving a Terma' }
+        ]
+      },
+      {
+        id: 'nWppnOrrVVw',
+        title: 'Ep. 36: Pandemic Series — Bar-ché Dorje',
+        meta: 'Guru Viking Podcast · March 21, 2020',
+        chapters: [
+          { time: '00:55', sec: 55, label: 'Guidance for those who are afraid or panicked' },
+          { time: '04:32', sec: 272, label: 'Mantra and accumulating mantra power' },
+          { time: '18:50', sec: 1130, label: 'About the Yeshe Tsogyal Mantra' },
+          { time: '20:47', sec: 1247, label: 'Bar-ché Dorje sings the Yeshe Tsogyal Mantra' }
+        ]
+      },
+      {
+        id: 'EMyeiaRNQ4M',
+        title: 'Bar-ché Dorje Sings the Yeshe Tsogyal Mantra',
+        meta: 'Guru Viking · March 21, 2020',
+        chapters: [
+          { time: '00:00', sec: 0, label: 'Play full recitation of the Yeshe Tsogyal Mantra' }
+        ]
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT & PERSISTENCE ====================
+    let currentAdminUser = null;
+    let activeAdminTab = 'dashboard';
+    let editingArticleId = null;
+    let activeRecIndex = 0;
+    let activeArticleCat = 'All';
+    let activeGalleryFilter = 'All';
+    let activeEventFilter = 'All';
+    let activeSanghaFilter = 'All';
+    let currentLightboxIndex = 0;
+    let mailingSearchQuery = '';
+    let pagesSubTab = 'sections';
+
+    function mergeState(saved) {
+      return {
+        ...DEFAULT_STATE,
+        ...saved,
+        styles: { ...DEFAULT_STATE.styles, ...(saved?.styles || {}) },
+        content: { ...DEFAULT_STATE.content, ...(saved?.content || {}) }
+      };
+    }
+
+    async function ensureSeedUsers(state) {
+      if (!state.users || state.users.length === 0) {
+        const adminHash = await sha256('YingrigAdmin2026!');
+        const editorHash = await sha256('YingrigEditor2026!');
+        state.users = [
+          { id: 'usr-admin', name: 'Lama Bar-ché Dorje', email: 'admin@yingrig.org', passwordHash: adminHash, role: 'Admin', passkeys: [] },
+          { id: 'usr-editor', name: 'Sangha Archivist', email: 'editor@yingrig.org', passwordHash: editorHash, role: 'Editor', passkeys: [] }
+        ];
+      }
+      return state;
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(window.__CMS_STATE__)); } catch (e) {}
+    }
+
+    // ==================== LIVE SERVER (Cloudflare Worker, see API.md) ====================
+    const SERVER_BASE = (typeof window.YINGRIG_API === 'string') ? window.YINGRIG_API.replace(/\/$/, '') : null;
+    const TOKEN_KEY = 'yingrig_sangha_server_token_v1';
+    const PRIVATE_KEYS = ['users', 'subscribers', 'campaigns', 'settings', 'mailingWebhookUrl', 'activityLog', 'inquiries'];
+    let serverMode = false;
+    let serverInfo = null;
+
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) };
+      const tok = localStorage.getItem(TOKEN_KEY);
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const res = await fetch(SERVER_BASE + path, { method: opts.method || 'GET', headers, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined });
+      const type = res.headers.get('content-type') || '';
+      const data = type.includes('application/json') ? await res.json() : await res.text();
+      if (!res.ok || (data && data.ok === false)) throw new Error((data && data.error) || ('The server answered ' + res.status));
+      return data;
+    }
+
+    async function detectServer() {
+      if (SERVER_BASE === null) return false;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch(SERVER_BASE + '/api/health', { signal: ctrl.signal });
+        clearTimeout(timer);
+        serverInfo = res.ok ? await res.json() : null;
+        serverMode = !!(serverInfo && serverInfo.ok);
+      } catch (e) { serverMode = false; }
+      return serverMode;
+    }
+
+    function publicPayload(state) {
+      const p = JSON.parse(JSON.stringify(state));
+      PRIVATE_KEYS.forEach(k => delete p[k]);
+      return p;
+    }
+
+    function logActivity(text) {
+      window.__CMS_STATE__.activityLog = window.__CMS_STATE__.activityLog || [];
+      window.__CMS_STATE__.activityLog.unshift({ time: new Date().toISOString(), text });
+      if (window.__CMS_STATE__.activityLog.length > 25) window.__CMS_STATE__.activityLog.pop();
+    }
+
+    async function persistState(activityMessage) {
+      if (activityMessage) logActivity(activityMessage);
+      if (serverMode) {
+        if (currentAdminUser) {
+          try {
+            await api('/api/content', { method: 'PUT', body: { payload: publicPayload(window.__CMS_STATE__) } });
+            syncStatus = 'Live server';
+          } catch (err) {
+            syncStatus = 'Not saved: ' + err.message;
+            showToast('The server did not save this change: ' + err.message, 'error');
+          }
+        }
+        const b = document.getElementById('admin-sync-badge');
+        if (b) b.textContent = `Storage: ${syncStatus}`;
+        return;
+      }
+      saveLocal();
+      localStorage.setItem(STORAGE_KEY + '_unpublished', '1');
+      if (fbDb && fbUser) {
+        try {
+          await setDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cms_state', 'main'), {
+            payload: JSON.stringify(window.__CMS_STATE__),
+            updatedAt: new Date().toISOString()
+          });
+          syncStatus = 'Firestore + Local';
+        } catch (err) {
+          syncStatus = 'Local Storage';
+        }
+      }
+      const badge = document.getElementById('admin-sync-badge');
+      if (badge) badge.textContent = `Storage: ${syncStatus}`;
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = JSON.parse(__firebase_config);
+        const app = initializeApp(cfg);
+        fbAuth = getAuth(app);
+        fbDb = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          fbUser = (await signInWithCustomToken(fbAuth, __initial_auth_token)).user;
+        } else {
+          fbUser = (await signInAnonymously(fbAuth)).user;
+        }
+        if (fbUser && fbDb) {
+          syncStatus = 'Firestore + Local';
+          const snap = await getDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cms_state', 'main'));
+          if (snap.exists() && snap.data().payload) {
+            window.__CMS_STATE__ = await ensureSeedUsers(mergeState(JSON.parse(snap.data().payload)));
+            saveLocal();
+            renderAll();
+          }
+        }
+      } catch (err) {
+        syncStatus = 'Local Storage';
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.showToast = function(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-red-900 text-white border-red-800'
+        : 'bg-[#1e1b18] text-[#f6f3ec] border-[#3a352f]';
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 border rounded-theme shadow-lg font-ui text-xs ${cls}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    };
+
+    function applyStyles() {
+      const s = window.__CMS_STATE__.styles;
+      const r = document.documentElement;
+      r.style.setProperty('--bg-paper', s.bgPaper);
+      r.style.setProperty('--bg-linen', s.bgLinen);
+      r.style.setProperty('--text-ink', s.textInk);
+      r.style.setProperty('--accent-maroon', s.accentMaroon);
+      r.style.setProperty('--accent-brass', s.accentBrass);
+      r.style.setProperty('--font-heading', s.fontHeading);
+      r.style.setProperty('--font-body', s.fontBody);
+      r.style.setProperty('--base-size', `${s.baseSize}px`);
+      r.style.setProperty('--radius', `${s.radius}px`);
+      document.getElementById('custom-cms-css').textContent = s.customCss || '';
+    }
+
+    // ==================== RENDER PUBLIC WEBSITE ====================
+    function renderPublicSite() {
+      applyStyles();
+      const state = window.__CMS_STATE__;
+      const c = state.content;
+
+      document.getElementById('header-title').textContent = c.siteTitle;
+      document.getElementById('header-tibetan').textContent = c.siteTibetan;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      const visibleSections = state.sections.filter(s => s.visible);
+      document.getElementById('desktop-nav').innerHTML = visibleSections.map(s =>
+        `<a href="#sec-${s.id}" class="nav-link hover:text-ink">${escapeHtml(s.label)}</a>`
+      ).join('');
+      document.getElementById('mobile-nav').innerHTML = visibleSections.map(s =>
+        `<a href="#sec-${s.id}" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center px-2 hover:text-maroon border-b border-hairline/50">${escapeHtml(s.label)}</a>`
+      ).join('');
+
+      document.getElementById('public-sections').innerHTML = visibleSections.map(s => renderSection(s.id)).join('');
+      if (document.getElementById('yt-player')) selectRecording(activeRecIndex);
+      if (document.getElementById('public-mailing-form')) bindPublicMailingForm();
+    }
+
+    function renderSection(id) {
+      const st = window.__CMS_STATE__;
+      const c = st.content;
+
+      if (id === 'hero') {
+        return `
+          <section id="sec-hero" class="py-12 sm:py-16 lg:py-20 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-6 lg:pt-2">
+                  <p class="font-tibetan text-lg sm:text-xl text-brass mb-2">${escapeHtml(c.heroTibetan)}</p>
+                  <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-3">${escapeHtml(c.heroKicker)}</p>
+                  <h1 class="font-heading text-4xl sm:text-5xl font-normal leading-[1.12] text-ink mb-5">${escapeHtml(c.heroTitle)}</h1>
+                  <p class="text-lg leading-relaxed text-ink/90 mb-4">${escapeHtml(c.heroLead)}</p>
+                  <p class="text-base leading-relaxed text-slate mb-7">${escapeHtml(c.heroBody)}</p>
+                  <div class="flex flex-wrap gap-3">
+                    <a href="#sec-recordings" class="btn-gui btn-primary">Explore Teachings</a>
+                    <a href="#sec-mailing" class="btn-gui btn-secondary">Join Mailing List</a>
+                  </div>
+                </div>
+                <div class="lg:col-span-6">
+                  <figure class="archival-frame p-3 sm:p-4">
+                    <button type="button" onclick="openLightbox(0)" class="block w-full overflow-hidden text-left group">
+                      <img src="${escapeHtml(c.heroImage)}" alt="King Gesar of Ling" class="w-full h-[300px] sm:h-[400px] object-cover group-hover:scale-[1.015] transition-transform duration-500" />
+                    </button>
+                    <figcaption class="pt-3 mt-2.5 border-t border-hairline text-xs text-slate font-ui">${escapeHtml(c.heroImageCaption)}</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'vision') {
+        return `
+          <section id="sec-vision" class="py-14 sm:py-20 bg-linen/60 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-10">
+                <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Vision &amp; Mission</p>
+                <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink mb-3">${escapeHtml(c.visionTitle)}</h2>
+                <p class="text-lg text-slate leading-relaxed">${escapeHtml(c.visionIntro)}</p>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 pt-6 border-t border-hairline">
+                <div>
+                  <p class="font-ui text-[10px] font-semibold tracking-[0.14em] uppercase text-brass mb-1.5">01 · Householder Path</p>
+                  <h3 class="font-heading text-xl font-medium text-ink mb-1.5">Gö-kar Chang-lo’i Dé</h3>
+                  <p class="text-base text-slate leading-relaxed">Upholding the white-robed, uncut-hair ngakpa heritage—practicing Vajrayana and Dzogchen within ordinary family and working life.</p>
+                </div>
+                <div>
+                  <p class="font-ui text-[10px] font-semibold tracking-[0.14em] uppercase text-brass mb-1.5">02 · Direct Transmission</p>
+                  <h3 class="font-heading text-xl font-medium text-ink mb-1.5">Living Oral Lineage</h3>
+                  <p class="text-base text-slate leading-relaxed">Prioritizing real human contact between teacher and student over conceptual accumulation or spectacle.</p>
+                </div>
+                <div>
+                  <p class="font-ui text-[10px] font-semibold tracking-[0.14em] uppercase text-brass mb-1.5">03 · Embodied Discipline</p>
+                  <h3 class="font-heading text-xl font-medium text-ink mb-1.5">Martial &amp; Yogic Practice</h3>
+                  <p class="text-base text-slate leading-relaxed">Integrating physical awareness through Pencak Silat, Gar-tak, and sKu-mNyé so presence is grounded in the body.</p>
+                </div>
+                <div>
+                  <p class="font-ui text-[10px] font-semibold tracking-[0.14em] uppercase text-brass mb-1.5">04 · Warriorship</p>
+                  <h3 class="font-heading text-xl font-medium text-ink mb-1.5">Ling Gesar Transmission</h3>
+                  <p class="text-base text-slate leading-relaxed">Engaging the Ling Gesar cycle as a practice of fearless honesty, dignity, and compassionate responsiveness.</p>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'lineage') {
+        return `
+          <section id="sec-lineage" class="py-14 sm:py-20 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-10">
+                <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Teachers &amp; Lineage</p>
+                <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink">${escapeHtml(c.teachersTitle)}</h2>
+              </div>
+              <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <article class="bg-linen/50 border border-hairline rounded-theme p-6">
+                  <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-brass mb-1">Principal Teacher</p>
+                  <h3 class="font-heading text-2xl font-medium text-ink mb-3">${escapeHtml(c.teacher1Name)}</h3>
+                  <p class="text-base text-ink/90 leading-relaxed">${escapeHtml(c.teacher1Bio)}</p>
+                </article>
+                <article class="bg-linen/50 border border-hairline rounded-theme p-6">
+                  <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-brass mb-1">Co-Teacher</p>
+                  <h3 class="font-heading text-2xl font-medium text-ink mb-3">${escapeHtml(c.teacher2Name)}</h3>
+                  <p class="text-base text-ink/90 leading-relaxed">${escapeHtml(c.teacher2Bio)}</p>
+                </article>
+              </div>
+
+              <div class="pt-8 border-t border-hairline">
+                <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-maroon mb-5">Lineage &amp; Historical Continuity</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  ${st.lineage.map(item => `
+                    <div class="bg-paper border border-hairline rounded-theme p-5">
+                      <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.12em] text-brass mb-1">${escapeHtml(item.era)}</p>
+                      <h4 class="font-heading text-xl font-medium text-ink mb-2">${escapeHtml(item.title)}</h4>
+                      <p class="text-sm text-slate leading-relaxed">${escapeHtml(item.summary)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'recordings') {
+        const pubArticles = st.articles.filter(a => a.status === 'Published');
+        const artCats = ['All', ...new Set(pubArticles.map(a => a.category))];
+        const filteredArts = pubArticles.filter(a => activeArticleCat === 'All' || a.category === activeArticleCat);
+        return `
+          <section id="sec-recordings" class="py-14 sm:py-20 bg-linen/60 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-8">
+                <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Primary Voice Archive &amp; Written Record</p>
+                <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink mb-2">Real Recordings &amp; Articles</h2>
+                <p class="text-base text-slate">Listen directly to Lama Bar-ché Dorje’s recorded interviews and mantra recitations, or read published archival articles below.</p>
+              </div>
+
+              <!-- YouTube Recordings Player -->
+              <div class="mb-14">
+                <div class="flex flex-wrap gap-2 mb-4">
+                  ${RECORDINGS.map((r, i) => `
+                    <button type="button" onclick="selectRecording(${i})" id="rec-tab-${i}" class="btn-gui ${i === activeRecIndex ? 'btn-primary' : 'btn-secondary'}">
+                      <span>${i === 0 ? 'Ep. 21: The Dutch Lama' : i === 1 ? 'Ep. 36: Pandemic Edition' : 'Yeshe Tsogyal Mantra'}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="grid lg:grid-cols-12 gap-7 items-start">
+                  <div class="lg:col-span-7 archival-frame p-3 bg-paper">
+                    <div class="aspect-video w-full bg-black">
+                      <iframe id="yt-player" class="w-full h-full" src="https://www.youtube.com/embed/${RECORDINGS[activeRecIndex].id}?rel=0" title="Bar-ché Dorje Recording" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="pt-3 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 id="rec-title" class="font-heading text-lg font-medium text-ink"></h3>
+                        <p id="rec-meta" class="font-ui text-[11px] text-slate"></p>
+                      </div>
+                      <a id="rec-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="font-ui text-xs text-maroon hover:underline">Open on YouTube ↗</a>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-5">
+                    <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-brass mb-2.5">Clickable Chapters</p>
+                    <div id="timestamp-list" class="space-y-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Articles & Teachings -->
+              <div class="pt-10 border-t border-hairline">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                  <div>
+                    <h3 class="font-heading text-2xl sm:text-3xl text-ink">Articles &amp; Teachings</h3>
+                    <p class="font-ui text-xs text-slate mt-1">Additional written teachings are reserved for Lama Bar-ché Dorje to publish directly via the Admin Panel.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${artCats.map(cat => `
+                      <button type="button" onclick="setArticleFilter('${escapeHtml(cat)}')" class="btn-gui btn-sm ${activeArticleCat === cat ? 'btn-primary' : 'btn-secondary'}">${escapeHtml(cat)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                  ${filteredArts.map(art => `
+                    <article class="bg-paper border border-hairline rounded-theme overflow-hidden flex flex-col justify-between">
+                      <div>
+                        ${art.coverImage ? `<img src="${escapeHtml(art.coverImage)}" alt="${escapeHtml(art.title)}" loading="lazy" class="w-full h-44 object-cover border-b border-hairline" />` : ''}
+                        <div class="p-5">
+                          <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.12em] text-brass mb-1.5">${escapeHtml(art.category)} · ${escapeHtml(art.date)}</p>
+                          <h4 class="font-heading text-xl font-medium text-ink leading-snug mb-2">${escapeHtml(art.title)}</h4>
+                          <p class="font-ui text-xs text-slate">By ${escapeHtml(art.author)}</p>
+                        </div>
+                      </div>
+                      <div class="px-5 pb-5">
+                        <button type="button" onclick="openArticleReader('${art.id}')" class="btn-gui btn-secondary w-full">Read Article</button>
+                      </div>
+                    </article>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'gallery') {
+        const cats = ['All', ...new Set(st.media.map(m => m.category))];
+        const items = st.media.map((m, idx) => ({ ...m, idx })).filter(m => activeGalleryFilter === 'All' || m.category === activeGalleryFilter);
+        return `
+          <section id="sec-gallery" class="py-14 sm:py-20 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                  <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Documentary Photography &amp; Historical Art</p>
+                  <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink">Archival Media Gallery</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${cats.map(cat => `
+                    <button type="button" onclick="setGalleryFilter('${escapeHtml(cat)}')" class="btn-gui btn-sm ${activeGalleryFilter === cat ? 'btn-primary' : 'btn-secondary'}">${escapeHtml(cat)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${items.map(m => `
+                  <figure class="archival-frame p-3 flex flex-col justify-between">
+                    <button type="button" onclick="openLightbox(${m.idx})" class="block w-full overflow-hidden text-left group">
+                      <img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.title)}" loading="lazy" class="w-full h-56 object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+                    </button>
+                    <figcaption class="pt-3">
+                      <span class="font-ui text-[10px] uppercase tracking-[0.12em] text-brass">${escapeHtml(m.category)}</span>
+                      <h3 class="font-heading text-lg font-medium text-ink leading-snug mt-0.5">${escapeHtml(m.title)}</h3>
+                      <p class="font-ui text-[11px] text-slate mt-1">${escapeHtml(m.caption)} — ${escapeHtml(m.attribution)}</p>
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'witnesses') {
+        return `
+          <section id="sec-witnesses" class="py-14 sm:py-20 bg-linen/60 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-10">
+                <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Documented References</p>
+                <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink">Verified Witness Quotes</h2>
+              </div>
+              <div class="grid md:grid-cols-2 gap-6">
+                ${st.witnesses.map(w => `
+                  <article class="bg-paper border border-hairline rounded-theme p-6 flex flex-col justify-between">
+                    <div>
+                      <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.12em] text-brass mb-2">${escapeHtml(w.meta)}</p>
+                      <blockquote class="font-heading italic text-lg sm:text-xl leading-relaxed text-ink mb-4">${escapeHtml(w.quote)}</blockquote>
+                    </div>
+                    <p class="font-ui text-[11px] uppercase tracking-wider text-slate border-t border-hairline pt-3">— ${escapeHtml(w.source)}</p>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'events') {
+        const regions = ['All', ...new Set(st.events.map(e => e.region))];
+        const list = st.events.filter(e => activeEventFilter === 'All' || e.region === activeEventFilter);
+        return `
+          <section id="sec-events" class="py-14 sm:py-20 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                  <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Gatherings &amp; Practice</p>
+                  <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink">Events &amp; Retreats</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${regions.map(r => `
+                    <button type="button" onclick="setEventFilter('${escapeHtml(r)}')" class="btn-gui btn-sm ${activeEventFilter === r ? 'btn-primary' : 'btn-secondary'}">${escapeHtml(r)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="grid md:grid-cols-3 gap-6">
+                ${list.map(ev => `
+                  <article class="bg-paper border border-hairline rounded-theme p-6 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-block font-ui text-[10px] font-semibold uppercase tracking-[0.12em] text-brass border border-hairline px-2 py-0.5 mb-3">${escapeHtml(ev.region)}</span>
+                      <h3 class="font-heading text-2xl font-medium text-ink mb-1">${escapeHtml(ev.title)}</h3>
+                      <p class="font-ui text-xs text-maroon mb-3">${escapeHtml(ev.date)} · ${escapeHtml(ev.location)}</p>
+                      <p class="text-base text-slate leading-relaxed mb-5">${escapeHtml(ev.description)}</p>
+                    </div>
+                    <button type="button" onclick="openInquiryModal('${escapeHtml(ev.title).replace(/'/g, "\\'")}')" class="btn-gui btn-secondary w-full">Register / Inquire</button>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'sangha') {
+        const hubs = ['All', ...new Set(st.sangha.map(s => s.region))];
+        const list = st.sangha.filter(s => activeSanghaFilter === 'All' || s.region === activeSanghaFilter);
+        return `
+          <section id="sec-sangha" class="py-14 sm:py-20 bg-linen/60 border-b border-hairline">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                  <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Householder Community</p>
+                  <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink">Sangha Community Directory</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${hubs.map(h => `
+                    <button type="button" onclick="setSanghaFilter('${escapeHtml(h)}')" class="btn-gui btn-sm ${activeSanghaFilter === h ? 'btn-primary' : 'btn-secondary'}">${escapeHtml(h)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="grid md:grid-cols-3 gap-6">
+                ${list.map(m => `
+                  <article class="bg-paper border border-hairline rounded-theme p-6">
+                    <p class="font-ui text-[10px] font-semibold uppercase tracking-[0.12em] text-brass mb-1">${escapeHtml(m.region)} · ${escapeHtml(m.role)}</p>
+                    <h3 class="font-heading text-xl font-medium text-ink mb-2">${escapeHtml(m.name)}</h3>
+                    <p class="text-base text-slate leading-relaxed">${escapeHtml(m.description)}</p>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (id === 'mailing') {
+        return `
+          <section id="sec-mailing" class="py-14 sm:py-20 border-b border-hairline">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-linen/50 border border-hairline rounded-theme p-6 sm:p-10">
+                <p class="font-ui text-[11px] font-medium tracking-[0.15em] uppercase text-maroon mb-2">Sangha Correspondence</p>
+                <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink mb-2">Join the Mailing List</h2>
+                <p class="text-base text-slate mb-6">Receive confirmed retreat dates, newly published articles, and direct announcements from Lama Bar-ché Dorje and the Yingrig Sangha.</p>
+
+                <form id="public-mailing-form" class="space-y-4">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="ml-name" class="block font-ui text-xs font-medium text-slate mb-1">Full Name *</label>
+                      <input id="ml-name" type="text" required placeholder="Your full name" class="w-full font-ui text-sm px-3.5 py-2.5 min-h-[44px] bg-paper border border-hairline rounded-theme text-ink focus:outline-none focus:border-maroon" />
+                    </div>
+                    <div>
+                      <label for="ml-email" class="block font-ui text-xs font-medium text-slate mb-1">Email Address *</label>
+                      <input id="ml-email" type="email" required placeholder="you@example.com" class="w-full font-ui text-sm px-3.5 py-2.5 min-h-[44px] bg-paper border border-hairline rounded-theme text-ink focus:outline-none focus:border-maroon" />
+                    </div>
+                  </div>
+                  <div>
+                    <span class="block font-ui text-xs font-medium text-slate mb-2">Topics of Interest</span>
+                    <div class="flex flex-wrap gap-4 font-ui text-xs text-ink">
+                      <label class="inline-flex items-center gap-2 min-h-[36px] cursor-pointer"><input type="checkbox" name="ml-interest" value="Retreats & Events" checked class="w-4 h-4 accent-[#6b1e1c]" /><span>Retreats &amp; Events</span></label>
+                      <label class="inline-flex items-center gap-2 min-h-[36px] cursor-pointer"><input type="checkbox" name="ml-interest" value="Teachings & Recordings" checked class="w-4 h-4 accent-[#6b1e1c]" /><span>Teachings &amp; Recordings</span></label>
+                      <label class="inline-flex items-center gap-2 min-h-[36px] cursor-pointer"><input type="checkbox" name="ml-interest" value="Sangha Updates" class="w-4 h-4 accent-[#6b1e1c]" /><span>Sangha Updates</span></label>
+                      <label class="inline-flex items-center gap-2 min-h-[36px] cursor-pointer"><input type="checkbox" name="ml-interest" value="Ling Gesar Study" class="w-4 h-4 accent-[#6b1e1c]" /><span>Ling Gesar Study</span></label>
+                    </div>
+                  </div>
+                  <label class="flex items-start gap-2.5 font-ui text-xs text-slate cursor-pointer">
+                    <input id="ml-consent" type="checkbox" required class="w-4 h-4 mt-0.5 accent-[#6b1e1c]" />
+                    <span>I consent to receive email correspondence from the Yingrig Sangha. My address will never be shared with third parties.</span>
+                  </label>
+                  <div id="ml-feedback" class="hidden font-ui text-xs p-3.5 rounded-theme border"></div>
+                  <button type="submit" class="btn-gui btn-primary">Subscribe</button>
+                </form>
+              </div>
+            </div>
+          </section>`;
+      }
+      return '';
+    }
+
+    // ==================== PUBLIC INTERACTIVE HANDLERS ====================
+    window.selectRecording = function(index) {
+      activeRecIndex = index;
+      const rec = RECORDINGS[index];
+      const iframe = document.getElementById('yt-player');
+      if (!iframe) return;
+      iframe.src = `https://www.youtube.com/embed/${rec.id}?rel=0`;
+      document.getElementById('rec-title').textContent = rec.title;
+      document.getElementById('rec-meta').textContent = rec.meta;
+      document.getElementById('rec-yt-link').href = `https://www.youtube.com/watch?v=${rec.id}`;
+      RECORDINGS.forEach((_, i) => {
+        const b = document.getElementById(`rec-tab-${i}`);
+        if (b) b.className = `btn-gui ${i === index ? 'btn-primary' : 'btn-secondary'}`;
+      });
+      document.getElementById('timestamp-list').innerHTML = rec.chapters.map((ch, idx) => `
+        <button type="button" onclick="jumpToTimestamp(${ch.sec}, ${idx})" id="ts-btn-${idx}" class="timestamp-btn w-full text-left px-3.5 py-2.5 min-h-[44px] bg-paper border border-hairline rounded-theme hover:border-maroon flex items-baseline gap-3">
+          <span class="ts-time font-ui text-xs font-semibold text-maroon shrink-0 w-12">${ch.time}</span>
+          <span class="font-heading text-base leading-snug">${escapeHtml(ch.label)}</span>
+        </button>
+      `).join('');
+    };
+
+    window.jumpToTimestamp = function(sec, idx) {
+      const rec = RECORDINGS[activeRecIndex];
+      document.getElementById('yt-player').src = `https://www.youtube.com/embed/${rec.id}?start=${sec}&autoplay=1&rel=0`;
+      document.querySelectorAll('.timestamp-btn').forEach(b => b.classList.remove('active-ts'));
+      document.getElementById(`ts-btn-${idx}`)?.classList.add('active-ts');
+    };
+
+    window.setArticleFilter = (c) => { activeArticleCat = c; renderPublicSite(); };
+    window.setGalleryFilter = (c) => { activeGalleryFilter = c; renderPublicSite(); };
+    window.setEventFilter = (r) => { activeEventFilter = r; renderPublicSite(); };
+    window.setSanghaFilter = (r) => { activeSanghaFilter = r; renderPublicSite(); };
+
+    window.openArticleReader = function(id) {
+      const art = window.__CMS_STATE__.articles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById('reader-category').textContent = `${art.category} · ${art.date}`;
+      document.getElementById('reader-body').innerHTML = `
+        <h2 class="font-heading text-3xl sm:text-4xl font-normal text-ink mb-2">${escapeHtml(art.title)}</h2>
+        <p class="font-ui text-xs text-slate mb-6">By ${escapeHtml(art.author)}</p>
+        ${art.coverImage ? `<img src="${escapeHtml(art.coverImage)}" alt="${escapeHtml(art.title)}" class="w-full max-h-80 object-cover border border-hairline mb-6" />` : ''}
+        <div class="article-prose text-lg text-ink/90">${art.body}</div>
+      `;
+      const m = document.getElementById('article-reader-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeArticleReader = function() {
+      const m = document.getElementById('article-reader-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.openLightbox = function(idx) {
+      const media = window.__CMS_STATE__.media;
+      if (!media.length) return;
+      currentLightboxIndex = Math.max(0, Math.min(idx, media.length - 1));
+      updateLightbox();
+      const m = document.getElementById('lightbox-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function updateLightbox() {
+      const m = window.__CMS_STATE__.media[currentLightboxIndex];
+      document.getElementById('lb-img').src = m.url;
+      document.getElementById('lb-img').alt = m.title;
+      document.getElementById('lb-title').textContent = m.title;
+      document.getElementById('lb-caption').textContent = `${m.caption} (${m.attribution})`;
+      document.getElementById('lb-counter').textContent = `Plate ${currentLightboxIndex + 1} of ${window.__CMS_STATE__.media.length}`;
+    }
+
+    window.stepLightbox = (dir) => {
+      const len = window.__CMS_STATE__.media.length;
+      currentLightboxIndex = (currentLightboxIndex + dir + len) % len;
+      updateLightbox();
+    };
+
+    window.closeLightbox = () => {
+      const m = document.getElementById('lightbox-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.openInquiryModal = (title) => {
+      document.getElementById('inq-title').textContent = title;
+      document.getElementById('inquiry-form').reset();
+      const m = document.getElementById('inquiry-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.closeInquiryModal = () => {
+      const m = document.getElementById('inquiry-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+
+    // ==================== END-TO-END MAILING LIST ====================
+    async function subscribeUser({ name, email, interests, consent }) {
+      const cleanEmail = email.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return { ok: false, error: 'Please enter a valid email address.' };
+      if (!consent) return { ok: false, error: 'Please confirm your consent to receive correspondence.' };
+      if (serverMode) {
+        try {
+          const r = await api('/api/subscribe', { method: 'POST', body: { name: name.trim(), email: cleanEmail, interests: interests.length ? interests : ['Sangha Updates'], consent: true } });
+          return { ok: true, status: r.status, record: { name: name.trim(), email: cleanEmail, subscribedAt: new Date().toISOString() } };
+        } catch (err) { return { ok: false, error: err.message }; }
+      }
+      if (window.__CMS_STATE__.subscribers.some(s => s.email.toLowerCase() === cleanEmail)) {
+        return { ok: false, error: 'This email address is already subscribed.' };
+      }
+      const record = {
+        id: 'sub-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name: name.trim(),
+        email: cleanEmail,
+        interests: interests.length ? interests : ['Sangha Updates'],
+        consent: true,
+        subscribedAt: new Date().toISOString()
+      };
+      window.__CMS_STATE__.subscribers.unshift(record);
+      await persistState(`New mailing list subscriber: ${cleanEmail}`);
+
+      const webhook = window.__CMS_STATE__.mailingWebhookUrl;
+      if (webhook) {
+        try {
+          await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record) });
+        } catch (err) {}
+      }
+      return { ok: true, record };
+    }
+
+    function bindPublicMailingForm() {
+      const form = document.getElementById('public-mailing-form');
+      if (!form) return;
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ml-name').value;
+        const email = document.getElementById('ml-email').value;
+        const consent = document.getElementById('ml-consent').checked;
+        const interests = Array.from(form.querySelectorAll('input[name="ml-interest"]:checked')).map(el => el.value);
+        const fb = document.getElementById('ml-feedback');
+
+        const res = await subscribeUser({ name, email, interests, consent });
+        if (!res.ok) {
+          fb.textContent = res.error;
+          fb.className = 'font-ui text-xs p-3.5 rounded-theme border bg-red-50 text-red-800 border-red-200';
+          return;
+        }
+        fb.innerHTML = res.status === 'pending'
+          ? `<strong>Almost there:</strong> Thank you, ${escapeHtml(res.record.name)}. A confirmation mail is on its way to ${escapeHtml(res.record.email)}. Open it and press the link to join the list.`
+          : `<strong>Confirmed:</strong> Thank you, ${escapeHtml(res.record.name)}. Your subscription (${escapeHtml(res.record.email)}) was recorded on ${new Date(res.record.subscribedAt).toLocaleString()}.`;
+        fb.className = 'font-ui text-xs p-3.5 rounded-theme border bg-green-50 text-green-900 border-green-200';
+        form.reset();
+        showToast('Subscribed to the Yingrig Sangha mailing list.');
+      };
+    }
+
+    // ==================== ADMIN AUTH & WEBAUTHN PASSKEYS ====================
+    window.openAdminPanel = function() {
+      document.getElementById('public-app').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      if (currentAdminUser) {
+        document.getElementById('admin-auth-gate').classList.add('hidden');
+        document.getElementById('admin-workspace').classList.remove('hidden');
+        document.getElementById('admin-current-user').textContent = `${currentAdminUser.name} (${currentAdminUser.role})`;
+        renderAdminView();
+      } else {
+        document.getElementById('admin-auth-gate').classList.remove('hidden');
+        document.getElementById('admin-workspace').classList.add('hidden');
+      }
+      window.scrollTo(0, 0);
+    };
+
+    window.closeAdminPanel = function() {
+      document.getElementById('admin-app').classList.add('hidden');
+      document.getElementById('public-app').classList.remove('hidden');
+      renderPublicSite();
+      window.scrollTo(0, 0);
+    };
+
+    window.fillDemoLogin = (email, pass) => {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+    };
+
+    window.signOutAdmin = () => {
+      if (serverMode) { api('/api/auth/logout', { method: 'POST' }).catch(() => {}); localStorage.removeItem(TOKEN_KEY); }
+      currentAdminUser = null;
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('admin-workspace').classList.add('hidden');
+      document.getElementById('admin-auth-gate').classList.remove('hidden');
+      showToast('Signed out.');
+    };
+
+    window.toggleAdminSidebar = () => {
+      const sb = document.getElementById('admin-sidebar');
+      sb.classList.toggle('hidden'); sb.classList.toggle('flex');
+    };
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value;
+      const hash = await sha256(pass);
+      const errEl = document.getElementById('login-error');
+
+      let user = null;
+      if (serverMode) {
+        try {
+          const r = await api('/api/auth/login', { method: 'POST', body: { email, password: pass } });
+          localStorage.setItem(TOKEN_KEY, r.token);
+          user = r.user;
+        } catch (err) { user = null; }
+      } else {
+        user = window.__CMS_STATE__.users.find(u => u.email.toLowerCase() === email && u.passwordHash === hash);
+      }
+      if (!user) {
+        errEl.textContent = 'Invalid email or password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      currentAdminUser = user;
+      sessionStorage.setItem(SESSION_KEY, user.id);
+      document.getElementById('admin-auth-gate').classList.add('hidden');
+      document.getElementById('admin-workspace').classList.remove('hidden');
+      document.getElementById('admin-current-user').textContent = `${user.name} (${user.role})`;
+      showToast(`Signed in as ${user.name}`);
+      renderAdminView();
+    });
+
+    window.signInWithPasskey = async function() {
+      const statusEl = document.getElementById('passkey-login-status');
+      statusEl.classList.remove('hidden');
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        statusEl.textContent = 'WebAuthn Passkeys are not supported in this browser.';
+        return;
+      }
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const assertion = await navigator.credentials.get({
+          publicKey: { challenge, timeout: 60000, userVerification: 'preferred' }
+        });
+        if (assertion) {
+          const matched = window.__CMS_STATE__.users.find(u => (u.passkeys || []).some(p => p.id === assertion.id)) || window.__CMS_STATE__.users[0];
+          currentAdminUser = matched;
+          sessionStorage.setItem(SESSION_KEY, matched.id);
+          document.getElementById('admin-auth-gate').classList.add('hidden');
+          document.getElementById('admin-workspace').classList.remove('hidden');
+          document.getElementById('admin-current-user').textContent = `${matched.name} (${matched.role})`;
+          showToast('Signed in with Passkey.');
+          renderAdminView();
+        }
+      } catch (err) {
+        statusEl.textContent = `Passkey diagnostic: ${err.name} — ${err.message}. (Sandboxed preview iframes may block WebAuthn; open on top-level HTTPS or use Email & Password.)`;
+      }
+    };
+
+    window.registerPasskeyForCurrentUser = async function() {
+      if (!currentAdminUser) return;
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        showToast('WebAuthn not supported in this browser.', 'error');
+        return;
+      }
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'Yingrig Sangha CMS' },
+            user: { id: new TextEncoder().encode(currentAdminUser.id), name: currentAdminUser.email, displayName: currentAdminUser.name },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { userVerification: 'preferred' },
+            timeout: 60000
+          }
+        });
+        if (cred) {
+          const u = window.__CMS_STATE__.users.find(x => x.id === currentAdminUser.id);
+          u.passkeys = u.passkeys || [];
+          u.passkeys.push({ id: cred.id, device: navigator.platform || 'Device', createdAt: new Date().toLocaleDateString() });
+          await persistState(`Passkey registered for ${u.email}`);
+          showToast('Passkey registered.');
+          renderAdminView();
+        }
+      } catch (err) {
+        showToast(`Passkey blocked in preview frame (${err.name}).`, 'error');
+      }
+    };
+
+    window.revokePasskey = async function(userId, pkId) {
+      const u = window.__CMS_STATE__.users.find(x => x.id === userId);
+      if (!u) return;
+      u.passkeys = (u.passkeys || []).filter(p => p.id !== pkId);
+      await persistState(`Passkey revoked for ${u.email}`);
+      showToast('Passkey revoked.');
+      renderAdminView();
+    };
+
+    // ==================== ADMIN ROUTER ====================
+    window.switchAdminTab = function(tab) {
+      activeAdminTab = tab;
+      editingArticleId = null;
+      if (window.innerWidth < 1024) {
+        const sb = document.getElementById('admin-sidebar');
+        sb.classList.add('hidden'); sb.classList.remove('flex');
+      }
+      renderAdminView();
+    };
+
+    function renderAdminView() {
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === activeAdminTab;
+        btn.className = `admin-nav-btn w-full btn-gui !justify-start ${active ? 'btn-primary' : 'btn-secondary border-transparent'}`;
+      });
+      const main = document.getElementById('admin-main');
+      if (activeAdminTab === 'dashboard') renderDashboard(main);
+      else if (activeAdminTab === 'articles') renderArticlesTab(main);
+      else if (activeAdminTab === 'pages') renderPagesTab(main);
+      else if (activeAdminTab === 'media') renderMediaTab(main);
+      else if (activeAdminTab === 'styles') renderStylesTab(main);
+      else if (activeAdminTab === 'mailing') { if (serverMode && window.YingrigCRM) window.YingrigCRM.renderAudience(main); else renderMailingTab(main); }
+      else if (activeAdminTab === 'campaigns') { if (window.YingrigCRM) window.YingrigCRM.renderCampaigns(main); }
+      else if (activeAdminTab === 'mailsettings') { if (window.YingrigCRM) window.YingrigCRM.renderSettings(main); }
+      else if (activeAdminTab === 'users') { if (serverMode && window.YingrigCRM) window.YingrigCRM.renderUsers(main); else renderUsersTab(main); }
+    }
+
+    // ==================== TAB 1: DASHBOARD & E2E TEST ====================
+    window.runMailingListE2ETest = async function() {
+      const out = document.getElementById('e2e-test-output');
+      out.classList.remove('hidden');
+      if (serverMode && window.YingrigCRM) return window.YingrigCRM.runServerCheck(out);
+      const testEmail = `e2e.test.${Date.now()}@yingrig.org`;
+      const steps = [];
+      try {
+        // 1. Add subscriber
+        const r1 = await subscribeUser({ name: 'E2E Test User', email: testEmail, interests: ['Sangha Updates'], consent: true });
+        if (!r1.ok) throw new Error('Add failed: ' + r1.error);
+        steps.push('PASS 1/4: Subscriber added.');
+
+        // 2. Verify persistence in localStorage
+        const persisted = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (!(persisted.subscribers || []).some(s => s.email === testEmail)) throw new Error('Persistence check failed.');
+        steps.push('PASS 2/4: Verified persisted in storage.');
+
+        // 3. Duplicate check
+        const r2 = await subscribeUser({ name: 'E2E Test User', email: testEmail, interests: ['Sangha Updates'], consent: true });
+        if (r2.ok) throw new Error('Duplicate prevention failed.');
+        steps.push('PASS 3/4: Duplicate email correctly blocked.');
+
+        // 4. Cleanup
+        window.__CMS_STATE__.subscribers = window.__CMS_STATE__.subscribers.filter(s => s.email !== testEmail);
+        await persistState('Ran End-to-End Mailing List Test (PASS)');
+        steps.push('PASS 4/4: Test record cleaned up.');
+
+        out.className = 'mt-4 p-4 rounded-theme border text-xs bg-green-50 text-green-900 border-green-200 space-y-1';
+        out.innerHTML = `<p class="font-semibold">OVERALL RESULT: PASS</p>` + steps.map(s => `<p>${s}</p>`).join('');
+      } catch (err) {
+        out.className = 'mt-4 p-4 rounded-theme border text-xs bg-red-50 text-red-900 border-red-200';
+        out.textContent = 'OVERALL RESULT: FAIL — ' + err.message;
+      }
+    };
+
+    function renderDashboard(main) {
+      const st = window.__CMS_STATE__;
+      const pub = st.articles.filter(a => a.status === 'Published').length;
+      const drafts = st.articles.filter(a => a.status !== 'Published').length;
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="font-heading text-3xl text-ink">Dashboard</h1>
+            <p class="text-xs text-slate">Yingrig Sangha Content Management System</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="startNewArticle()" class="btn-gui btn-primary">Add New Article</button>
+            <button type="button" onclick="runMailingListE2ETest()" class="btn-gui btn-secondary">End-to-End Mailing List Test</button>
+            <button type="button" onclick="closeAdminPanel()" class="btn-gui btn-secondary">View Live Site</button>
+          </div>
+        </div>
+
+        <div id="e2e-test-output" class="hidden mb-6"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Published</p><p class="font-heading text-3xl text-ink mt-1">${pub}</p></div>
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Drafts</p><p class="font-heading text-3xl text-ink mt-1">${drafts}</p></div>
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Media Items</p><p class="font-heading text-3xl text-ink mt-1">${st.media.length}</p></div>
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Subscribers</p><p class="font-heading text-3xl text-maroon mt-1">${st.subscribers.length}</p></div>
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Events</p><p class="font-heading text-3xl text-ink mt-1">${st.events.length}</p></div>
+          <div class="bg-white border border-hairline rounded-theme p-4"><p class="text-[10px] uppercase text-slate">Users</p><p class="font-heading text-3xl text-ink mt-1">${st.users.length}</p></div>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-theme p-5">
+          <h2 class="font-heading text-xl text-ink mb-3">Recent Activity Log</h2>
+          <ul class="divide-y divide-hairline text-xs">
+            ${(st.activityLog || []).slice(0, 10).map(l => `
+              <li class="py-2.5 flex justify-between gap-4">
+                <span class="text-ink">${escapeHtml(l.text)}</span>
+                <span class="text-slate shrink-0">${new Date(l.time).toLocaleTimeString()}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 2: ARTICLES & TEACHINGS ====================
+    window.startNewArticle = () => { activeAdminTab = 'articles'; editingArticleId = 'NEW'; renderAdminView(); };
+    window.editArticle = (id) => { editingArticleId = id; renderAdminView(); };
+    window.deleteArticle = async (id) => {
+      window.__CMS_STATE__.articles = window.__CMS_STATE__.articles.filter(a => a.id !== id);
+      await persistState('Deleted an article');
+      showToast('Article deleted.');
+      renderAdminView();
+    };
+    window.toggleArticleStatus = async (id) => {
+      const a = window.__CMS_STATE__.articles.find(x => x.id === id);
+      if (!a) return;
+      a.status = a.status === 'Published' ? 'Draft' : 'Published';
+      await persistState(`Article "${a.title}" set to ${a.status}`);
+      showToast(`Status set to ${a.status}.`);
+      renderAdminView();
+    };
+    window.insertFormat = (tag) => {
+      const ta = document.getElementById('art-body');
+      if (!ta) return;
+      const s = ta.selectionStart, e = ta.selectionEnd;
+      const sel = ta.value.substring(s, e) || 'Text';
+      const map = {
+        b: `<strong>${sel}</strong>`,
+        i: `<em>${sel}</em>`,
+        h2: `<h2>${sel}</h2>`,
+        quote: `<blockquote>${sel}</blockquote>`,
+        ul: `<ul>\n  <li>${sel}</li>\n</ul>`,
+        a: `<a href="https://example.org" target="_blank">${sel}</a>`,
+        tib: `<span class="tibetan-inline">དབྱིངས་རིག ༔ གླིང་གེ་སར།</span>`
+      };
+      ta.value = ta.value.substring(0, s) + (map[tag] || sel) + ta.value.substring(e);
+      ta.focus();
+    };
+
+    function renderArticlesTab(main) {
+      if (editingArticleId) {
+        const art = editingArticleId === 'NEW'
+          ? { id: 'art-' + Date.now(), title: '', author: currentAdminUser.name, date: new Date().toISOString().slice(0, 10), category: 'Teaching', status: 'Published', coverImage: '', body: '<p></p>' }
+          : window.__CMS_STATE__.articles.find(a => a.id === editingArticleId);
+
+        main.innerHTML = `
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <h1 class="font-heading text-3xl text-ink">${editingArticleId === 'NEW' ? 'Add New Article' : 'Edit Article'}</h1>
+            <button type="button" onclick="editingArticleId=null; renderAdminView();" class="btn-gui btn-secondary">Close</button>
+          </div>
+          <form id="article-form" class="bg-white border border-hairline rounded-theme p-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-medium text-slate mb-1">Title *</label><input id="art-title" type="text" required value="${escapeHtml(art.title)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+              <div><label class="block text-xs font-medium text-slate mb-1">Author</label><input id="art-author" type="text" value="${escapeHtml(art.author)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+              <div><label class="block text-xs font-medium text-slate mb-1">Category</label><input id="art-category" type="text" value="${escapeHtml(art.category)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-medium text-slate mb-1">Date</label><input id="art-date" type="date" value="${escapeHtml(art.date)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+                <div><label class="block text-xs font-medium text-slate mb-1">Status</label>
+                  <select id="art-status" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme bg-white">
+                    <option value="Published" ${art.status === 'Published' ? 'selected' : ''}>Published</option>
+                    <option value="Draft" ${art.status === 'Draft' ? 'selected' : ''}>Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sm:col-span-2 grid sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-medium text-slate mb-1">Cover Image URL</label><input id="art-cover" type="url" value="${escapeHtml(art.coverImage)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+                <div><label class="block text-xs font-medium text-slate mb-1">Or Pick from Media Library</label>
+                  <select onchange="if(this.value) document.getElementById('art-cover').value=this.value" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme bg-white">
+                    <option value="">-- Select Archival Image --</option>
+                    ${window.__CMS_STATE__.media.map(m => `<option value="${escapeHtml(m.url)}">${escapeHtml(m.title)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate mb-1.5">Article Body</label>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <button type="button" onclick="insertFormat('b')" class="btn-gui btn-secondary btn-sm">Bold</button>
+                <button type="button" onclick="insertFormat('i')" class="btn-gui btn-secondary btn-sm">Italic</button>
+                <button type="button" onclick="insertFormat('h2')" class="btn-gui btn-secondary btn-sm">Heading</button>
+                <button type="button" onclick="insertFormat('quote')" class="btn-gui btn-secondary btn-sm">Quote</button>
+                <button type="button" onclick="insertFormat('ul')" class="btn-gui btn-secondary btn-sm">Bullet List</button>
+                <button type="button" onclick="insertFormat('a')" class="btn-gui btn-secondary btn-sm">Link</button>
+                <button type="button" onclick="insertFormat('tib')" class="btn-gui btn-secondary btn-sm">Tibetan Script</button>
+              </div>
+              <textarea id="art-body" rows="8" class="w-full font-mono text-xs p-3 border border-hairline rounded-theme">${escapeHtml(art.body)}</textarea>
+            </div>
+            <button type="submit" class="btn-gui btn-primary">Save</button>
+          </form>
+        `;
+        document.getElementById('article-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const updated = {
+            id: art.id,
+            title: document.getElementById('art-title').value.trim(),
+            author: document.getElementById('art-author').value.trim(),
+            date: document.getElementById('art-date').value,
+            category: document.getElementById('art-category').value.trim(),
+            status: document.getElementById('art-status').value,
+            coverImage: document.getElementById('art-cover').value.trim(),
+            body: document.getElementById('art-body').value
+          };
+          if (editingArticleId === 'NEW') window.__CMS_STATE__.articles.unshift(updated);
+          else {
+            const idx = window.__CMS_STATE__.articles.findIndex(x => x.id === art.id);
+            if (idx > -1) window.__CMS_STATE__.articles[idx] = updated;
+          }
+          await persistState(`Saved article: ${updated.title}`);
+          editingArticleId = null;
+          showToast('Article saved.');
+          renderAdminView();
+        };
+        return;
+      }
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h1 class="font-heading text-3xl text-ink">Articles &amp; Teachings</h1>
+          <button type="button" onclick="startNewArticle()" class="btn-gui btn-primary">Add New</button>
+        </div>
+        <div class="space-y-3">
+          ${window.__CMS_STATE__.articles.map(a => `
+            <div class="bg-white border border-hairline rounded-theme p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-theme ${a.status === 'Published' ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${escapeHtml(a.status)}</span>
+                  <span class="text-xs text-slate">${escapeHtml(a.category)} · ${escapeHtml(a.date)}</span>
+                </div>
+                <h3 class="font-heading text-xl text-ink">${escapeHtml(a.title)}</h3>
+                <p class="text-xs text-slate">By ${escapeHtml(a.author)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="toggleArticleStatus('${a.id}')" class="btn-gui btn-secondary btn-sm">${a.status === 'Published' ? 'Unpublish' : 'Publish'}</button>
+                <button type="button" onclick="openArticleReader('${a.id}')" class="btn-gui btn-secondary btn-sm">Preview</button>
+                <button type="button" onclick="editArticle('${a.id}')" class="btn-gui btn-secondary btn-sm">Edit</button>
+                <button type="button" onclick="deleteArticle('${a.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== TAB 3: PAGES & CONTENT ORGANIZATION ====================
+    window.setPagesSubTab = (t) => { pagesSubTab = t; renderAdminView(); };
+    window.moveSection = async (idx, dir) => {
+      const arr = window.__CMS_STATE__.sections;
+      const t = idx + dir;
+      if (t < 0 || t >= arr.length) return;
+      [arr[idx], arr[t]] = [arr[t], arr[idx]];
+      await persistState('Reordered homepage sections');
+      renderAdminView();
+    };
+    window.toggleSectionVis = async (idx) => {
+      window.__CMS_STATE__.sections[idx].visible = !window.__CMS_STATE__.sections[idx].visible;
+      await persistState('Toggled section visibility');
+      renderAdminView();
+    };
+    window.deleteCollectionItem = async (key, id) => {
+      window.__CMS_STATE__[key] = window.__CMS_STATE__[key].filter(x => x.id !== id);
+      await persistState(`Removed item from ${key}`);
+      showToast('Item deleted.');
+      renderAdminView();
+    };
+
+    function renderPagesTab(main) {
+      const st = window.__CMS_STATE__;
+      const c = st.content;
+      const tabs = [
+        ['sections', 'Section Order'],
+        ['copy', 'Hero, Vision & Teachers'],
+        ['lineage', 'Lineage'],
+        ['witnesses', 'Witness Quotes'],
+        ['events', 'Events & Retreats'],
+        ['sangha', 'Sangha Directory']
+      ];
+
+      let bodyHtml = '';
+      if (pagesSubTab === 'sections') {
+        bodyHtml = `
+          <div class="bg-white border border-hairline rounded-theme p-5 space-y-2">
+            ${st.sections.map((s, i) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 border border-hairline rounded-theme bg-[#faf8f4]">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-semibold text-slate w-5">${i + 1}.</span>
+                  <span class="text-sm font-medium text-ink">${escapeHtml(s.label)}</span>
+                  <span class="text-[10px] uppercase px-2 py-0.5 rounded-theme ${s.visible ? 'bg-green-50 text-green-800' : 'bg-gray-200 text-gray-600'}">${s.visible ? 'Visible' : 'Hidden'}</span>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="toggleSectionVis(${i})" class="btn-gui btn-secondary btn-sm">${s.visible ? 'Hide' : 'Show'}</button>
+                  <button type="button" onclick="moveSection(${i}, -1)" class="btn-gui btn-secondary btn-sm">Move Up</button>
+                  <button type="button" onclick="moveSection(${i}, 1)" class="btn-gui btn-secondary btn-sm">Move Down</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+      } else if (pagesSubTab === 'copy') {
+        bodyHtml = `
+          <form id="copy-form" class="bg-white border border-hairline rounded-theme p-5 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-medium text-slate mb-1">Site Title</label><input id="c-siteTitle" value="${escapeHtml(c.siteTitle)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+              <div><label class="block text-xs font-medium text-slate mb-1">Hero Title</label><input id="c-heroTitle" value="${escapeHtml(c.heroTitle)}" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            </div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Hero Lead</label><textarea id="c-heroLead" rows="2" class="w-full text-sm p-3 border border-hairline rounded-theme">${escapeHtml(c.heroLead)}</textarea></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Vision Introduction</label><textarea id="c-visionIntro" rows="2" class="w-full text-sm p-3 border border-hairline rounded-theme">${escapeHtml(c.visionIntro)}</textarea></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Bar-ché Dorje Bio</label><textarea id="c-t1" rows="3" class="w-full text-sm p-3 border border-hairline rounded-theme">${escapeHtml(c.teacher1Bio)}</textarea></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Mé-sèl Gyalmo Bio</label><textarea id="c-t2" rows="2" class="w-full text-sm p-3 border border-hairline rounded-theme">${escapeHtml(c.teacher2Bio)}</textarea></div>
+            <button type="submit" class="btn-gui btn-primary">Save</button>
+          </form>`;
+      } else if (pagesSubTab === 'lineage') {
+        bodyHtml = `
+          <form id="add-lineage-form" class="bg-white border border-hairline rounded-theme p-5 mb-5 grid sm:grid-cols-3 gap-3 items-end">
+            <div><label class="block text-xs font-medium text-slate mb-1">Era / Root</label><input id="lin-era" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Title</label><input id="lin-title" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Summary</label><input id="lin-sum" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <button type="submit" class="btn-gui btn-primary sm:col-span-3 w-fit">Add New</button>
+          </form>
+          <div class="space-y-2">${st.lineage.map(l => `
+            <div class="bg-white border border-hairline rounded-theme p-4 flex justify-between gap-4">
+              <div><p class="text-[10px] uppercase text-brass">${escapeHtml(l.era)}</p><p class="font-medium text-sm">${escapeHtml(l.title)}</p><p class="text-xs text-slate">${escapeHtml(l.summary)}</p></div>
+              <button type="button" onclick="deleteCollectionItem('lineage','${l.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+            </div>`).join('')}</div>`;
+      } else if (pagesSubTab === 'witnesses') {
+        bodyHtml = `
+          <form id="add-witness-form" class="bg-white border border-hairline rounded-theme p-5 mb-5 space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-medium text-slate mb-1">Context / Date</label><input id="w-meta" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+              <div><label class="block text-xs font-medium text-slate mb-1">Source</label><input id="w-src" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            </div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Quote</label><textarea id="w-quote" rows="2" required class="w-full text-sm p-3 border border-hairline rounded-theme"></textarea></div>
+            <button type="submit" class="btn-gui btn-primary">Add New</button>
+          </form>
+          <div class="space-y-2">${st.witnesses.map(w => `
+            <div class="bg-white border border-hairline rounded-theme p-4 flex justify-between gap-4">
+              <div><p class="text-[10px] uppercase text-brass">${escapeHtml(w.meta)}</p><p class="text-sm italic">${escapeHtml(w.quote)}</p><p class="text-xs text-slate">— ${escapeHtml(w.source)}</p></div>
+              <button type="button" onclick="deleteCollectionItem('witnesses','${w.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+            </div>`).join('')}</div>`;
+      } else if (pagesSubTab === 'events') {
+        bodyHtml = `
+          <form id="add-event-form" class="bg-white border border-hairline rounded-theme p-5 mb-5 grid sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-slate mb-1">Event Title</label><input id="e-title" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Region</label><input id="e-region" required placeholder="Finland / Netherlands / Online Europe" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Date</label><input id="e-date" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Location</label><input id="e-loc" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-medium text-slate mb-1">Description</label><textarea id="e-desc" rows="2" required class="w-full text-sm p-3 border border-hairline rounded-theme"></textarea></div>
+            <button type="submit" class="btn-gui btn-primary w-fit">Add New</button>
+          </form>
+          <div class="space-y-2">${st.events.map(e => `
+            <div class="bg-white border border-hairline rounded-theme p-4 flex justify-between gap-4">
+              <div><p class="text-[10px] uppercase text-brass">${escapeHtml(e.region)} · ${escapeHtml(e.date)}</p><p class="font-medium text-sm">${escapeHtml(e.title)}</p><p class="text-xs text-slate">${escapeHtml(e.location)}</p></div>
+              <button type="button" onclick="deleteCollectionItem('events','${e.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+            </div>`).join('')}</div>`;
+      } else if (pagesSubTab === 'sangha') {
+        bodyHtml = `
+          <form id="add-sangha-form" class="bg-white border border-hairline rounded-theme p-5 mb-5 grid sm:grid-cols-3 gap-3">
+            <div><label class="block text-xs font-medium text-slate mb-1">Hub / Member Name</label><input id="s-name" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Region</label><input id="s-reg" required placeholder="Finland / Netherlands / Online Europe" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Role</label><input id="s-role" required placeholder="Regional Hub" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div class="sm:col-span-3"><label class="block text-xs font-medium text-slate mb-1">Description</label><input id="s-desc" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <button type="submit" class="btn-gui btn-primary w-fit">Add New</button>
+          </form>
+          <div class="space-y-2">${st.sangha.map(s => `
+            <div class="bg-white border border-hairline rounded-theme p-4 flex justify-between gap-4">
+              <div><p class="text-[10px] uppercase text-brass">${escapeHtml(s.region)} · ${escapeHtml(s.role)}</p><p class="font-medium text-sm">${escapeHtml(s.name)}</p><p class="text-xs text-slate">${escapeHtml(s.description)}</p></div>
+              <button type="button" onclick="deleteCollectionItem('sangha','${s.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+            </div>`).join('')}</div>`;
+      }
+
+      main.innerHTML = `
+        <h1 class="font-heading text-3xl text-ink mb-4">Pages &amp; Content Organization</h1>
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${tabs.map(([k, lbl]) => `<button type="button" onclick="setPagesSubTab('${k}')" class="btn-gui btn-sm ${pagesSubTab === k ? 'btn-primary' : 'btn-secondary'}">${lbl}</button>`).join('')}
+        </div>
+        ${bodyHtml}
+      `;
+
+      document.getElementById('copy-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        c.siteTitle = document.getElementById('c-siteTitle').value.trim();
+        c.heroTitle = document.getElementById('c-heroTitle').value.trim();
+        c.heroLead = document.getElementById('c-heroLead').value.trim();
+        c.visionIntro = document.getElementById('c-visionIntro').value.trim();
+        c.teacher1Bio = document.getElementById('c-t1').value.trim();
+        c.teacher2Bio = document.getElementById('c-t2').value.trim();
+        await persistState('Updated page text');
+        showToast('Page content saved.');
+      });
+      document.getElementById('add-lineage-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        st.lineage.push({ id: 'lin-' + Date.now(), era: document.getElementById('lin-era').value.trim(), title: document.getElementById('lin-title').value.trim(), summary: document.getElementById('lin-sum').value.trim() });
+        await persistState('Added lineage item');
+        showToast('Lineage item added.'); renderAdminView();
+      });
+      document.getElementById('add-witness-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        st.witnesses.unshift({ id: 'wit-' + Date.now(), meta: document.getElementById('w-meta').value.trim(), source: document.getElementById('w-src').value.trim(), quote: document.getElementById('w-quote').value.trim() });
+        await persistState('Added witness quote');
+        showToast('Witness quote added.'); renderAdminView();
+      });
+      document.getElementById('add-event-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        st.events.unshift({ id: 'evt-' + Date.now(), title: document.getElementById('e-title').value.trim(), region: document.getElementById('e-region').value.trim(), date: document.getElementById('e-date').value.trim(), location: document.getElementById('e-loc').value.trim(), description: document.getElementById('e-desc').value.trim() });
+        await persistState('Added event');
+        showToast('Event added.'); renderAdminView();
+      });
+      document.getElementById('add-sangha-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        st.sangha.push({ id: 'sng-' + Date.now(), name: document.getElementById('s-name').value.trim(), region: document.getElementById('s-reg').value.trim(), role: document.getElementById('s-role').value.trim(), description: document.getElementById('s-desc').value.trim() });
+        await persistState('Added Sangha directory entry');
+        showToast('Sangha entry added.'); renderAdminView();
+      });
+    }
+
+    // ==================== TAB 4: MEDIA LIBRARY ====================
+    window.deleteMedia = async (id) => {
+      window.__CMS_STATE__.media = window.__CMS_STATE__.media.filter(m => m.id !== id);
+      await persistState('Deleted media item');
+      showToast('Media deleted.');
+      renderAdminView();
+    };
+
+    function renderMediaTab(main) {
+      main.innerHTML = `
+        <h1 class="font-heading text-3xl text-ink mb-6">Media Library</h1>
+        <form id="media-form" class="bg-white border border-hairline rounded-theme p-5 mb-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-medium text-slate mb-1">Title *</label><input id="m-title" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Category</label>
+              <select id="m-cat" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme bg-white">
+                <option value="Ling Gesar">Ling Gesar</option>
+                <option value="Nepal & Lineage">Nepal &amp; Lineage</option>
+                <option value="Sacred Sites">Sacred Sites</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Image URL</label><input id="m-url" type="url" placeholder="https://..." class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Or Upload Local File</label><input id="m-file" type="file" accept="image/*" class="w-full text-xs py-2" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Caption *</label><input id="m-cap" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Attribution *</label><input id="m-attr" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+          </div>
+          <button type="submit" class="btn-gui btn-primary">Add New</button>
+        </form>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${window.__CMS_STATE__.media.map(m => `
+            <div class="bg-white border border-hairline rounded-theme p-3 flex flex-col justify-between">
+              <div>
+                <img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.title)}" class="w-full h-40 object-cover border border-hairline mb-2.5" />
+                <p class="text-[10px] uppercase text-brass font-semibold">${escapeHtml(m.category)}</p>
+                <h3 class="font-heading text-lg text-ink leading-snug">${escapeHtml(m.title)}</h3>
+                <p class="text-[11px] text-slate mt-1">${escapeHtml(m.attribution)}</p>
+              </div>
+              <button type="button" onclick="deleteMedia('${m.id}')" class="btn-gui btn-danger btn-sm w-full mt-3">Delete</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('media-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('m-file').files?.[0];
+        const url = document.getElementById('m-url').value.trim();
+        const save = async (finalUrl) => {
+          window.__CMS_STATE__.media.unshift({
+            id: 'med-' + Date.now(),
+            title: document.getElementById('m-title').value.trim(),
+            category: document.getElementById('m-cat').value,
+            url: finalUrl,
+            caption: document.getElementById('m-cap').value.trim(),
+            attribution: document.getElementById('m-attr').value.trim()
+          });
+          await persistState('Added media item');
+          showToast('Media added.'); renderAdminView();
+        };
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => save(reader.result);
+          reader.readAsDataURL(file);
+        } else if (url) await save(url);
+        else showToast('Provide an image URL or upload a file.', 'error');
+      };
+    }
+
+    // ==================== TAB 5: STYLES & THEME EDITOR ====================
+    window.resetStyles = async () => {
+      window.__CMS_STATE__.styles = { ...DEFAULT_STATE.styles };
+      applyStyles();
+      await persistState('Reset styles to defaults');
+      showToast('Styles reset to defaults.');
+      renderAdminView();
+    };
+
+    function renderStylesTab(main) {
+      const s = window.__CMS_STATE__.styles;
+      main.innerHTML = `
+        <h1 class="font-heading text-3xl text-ink mb-6">Styles &amp; Theme Editor</h1>
+        <form id="styles-form" class="bg-white border border-hairline rounded-theme p-6 space-y-5 max-w-2xl">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-medium text-slate mb-1">Paper Background</label><input id="st-bgPaper" type="color" value="${s.bgPaper}" class="w-full h-11 cursor-pointer border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Linen Surface</label><input id="st-bgLinen" type="color" value="${s.bgLinen}" class="w-full h-11 cursor-pointer border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Ink Text</label><input id="st-textInk" type="color" value="${s.textInk}" class="w-full h-11 cursor-pointer border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Maroon Accent</label><input id="st-accentMaroon" type="color" value="${s.accentMaroon}" class="w-full h-11 cursor-pointer border border-hairline rounded-theme" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Brass Accent</label><input id="st-accentBrass" type="color" value="${s.accentBrass}" class="w-full h-11 cursor-pointer border border-hairline rounded-theme" /></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-medium text-slate mb-1">Heading Font</label>
+              <select id="st-fontHeading" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme bg-white">
+                <option value="'EB Garamond', Georgia, serif" ${s.fontHeading.includes('Garamond') ? 'selected' : ''}>EB Garamond (Editorial)</option>
+                <option value="Georgia, serif" ${s.fontHeading === 'Georgia, serif' ? 'selected' : ''}>Georgia Classic</option>
+                <option value="'Inter', sans-serif" ${s.fontHeading.includes('Inter') ? 'selected' : ''}>Inter Sans</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Base Font Size (${s.baseSize}px)</label><input id="st-baseSize" type="range" min="15" max="20" value="${s.baseSize}" class="w-full" /></div>
+            <div><label class="block text-xs font-medium text-slate mb-1">Border Radius (${s.radius}px)</label><input id="st-radius" type="range" min="0" max="12" value="${s.radius}" class="w-full" /></div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate mb-1">Custom CSS</label>
+            <textarea id="st-customCss" rows="4" placeholder="/* Optional custom CSS rules */" class="w-full font-mono text-xs p-3 border border-hairline rounded-theme">${escapeHtml(s.customCss)}</textarea>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn-gui btn-primary">Apply &amp; Save</button>
+            <button type="button" onclick="resetStyles()" class="btn-gui btn-secondary">Reset to Defaults</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('styles-form').onsubmit = async (e) => {
+        e.preventDefault();
+        window.__CMS_STATE__.styles = {
+          bgPaper: document.getElementById('st-bgPaper').value,
+          bgLinen: document.getElementById('st-bgLinen').value,
+          textInk: document.getElementById('st-textInk').value,
+          accentMaroon: document.getElementById('st-accentMaroon').value,
+          accentBrass: document.getElementById('st-accentBrass').value,
+          fontHeading: document.getElementById('st-fontHeading').value,
+          fontBody: window.__CMS_STATE__.styles.fontBody,
+          baseSize: Number(document.getElementById('st-baseSize').value),
+          radius: Number(document.getElementById('st-radius').value),
+          customCss: document.getElementById('st-customCss').value
+        };
+        applyStyles();
+        await persistState('Updated theme styles');
+        showToast('Styles applied and saved.');
+      };
+    }
+
+    // ==================== TAB 6: MAILING LIST MANAGER ====================
+    window.removeSubscriber = async (id) => {
+      window.__CMS_STATE__.subscribers = window.__CMS_STATE__.subscribers.filter(s => s.id !== id);
+      await persistState('Removed subscriber');
+      showToast('Subscriber removed.');
+      renderAdminView();
+    };
+
+    window.exportSubscribersCSV = () => {
+      const rows = [['Name', 'Email', 'Interests', 'Consent', 'Subscribed At']];
+      window.__CMS_STATE__.subscribers.forEach(s => rows.push([s.name, s.email, (s.interests || []).join('; '), s.consent ? 'Yes' : 'No', s.subscribedAt]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `yingrig-mailing-list-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast('CSV exported.');
+    };
+
+    function renderMailingTab(main) {
+      const q = mailingSearchQuery.toLowerCase();
+      const subs = window.__CMS_STATE__.subscribers.filter(s => !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q));
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="font-heading text-3xl text-ink">Mailing List (${window.__CMS_STATE__.subscribers.length})</h1>
+            <p class="text-xs text-slate">Sync Status: ${syncStatus}</p>
+          </div>
+          <button type="button" onclick="exportSubscribersCSV()" class="btn-gui btn-primary">Export CSV</button>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4 mb-6">
+          <form id="manual-sub-form" class="bg-white border border-hairline rounded-theme p-4 flex flex-wrap gap-2 items-end">
+            <div class="flex-1 min-w-[140px]"><label class="block text-xs text-slate mb-1">Full Name</label><input id="ms-name" required class="w-full text-sm px-3 py-2 min-h-[42px] border border-hairline rounded-theme" /></div>
+            <div class="flex-1 min-w-[160px]"><label class="block text-xs text-slate mb-1">Email</label><input id="ms-email" type="email" required class="w-full text-sm px-3 py-2 min-h-[42px] border border-hairline rounded-theme" /></div>
+            <button type="submit" class="btn-gui btn-primary">Add New</button>
+          </form>
+          <form id="webhook-form" class="bg-white border border-hairline rounded-theme p-4 flex flex-wrap gap-2 items-end">
+            <div class="flex-1 min-w-[200px]"><label class="block text-xs text-slate mb-1">External Webhook URL (Optional)</label><input id="wh-url" type="url" value="${escapeHtml(window.__CMS_STATE__.mailingWebhookUrl)}" placeholder="https://hook.eu1.make.com/..." class="w-full text-sm px-3 py-2 min-h-[42px] border border-hairline rounded-theme" /></div>
+            <button type="submit" class="btn-gui btn-secondary">Save</button>
+          </form>
+        </div>
+
+        <div class="mb-4">
+          <input type="search" value="${escapeHtml(mailingSearchQuery)}" oninput="mailingSearchQuery=this.value; renderAdminView();" placeholder="Search subscribers by name or email..." class="w-full sm:w-80 text-sm px-3.5 py-2.5 min-h-[44px] bg-white border border-hairline rounded-theme" />
+        </div>
+
+        <div class="bg-white border border-hairline rounded-theme overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead><tr class="border-b border-hairline bg-[#faf8f4] text-slate uppercase"><th class="p-3.5">Name</th><th class="p-3.5">Email</th><th class="p-3.5">Interests</th><th class="p-3.5">Date</th><th class="p-3.5 text-right">Action</th></tr></thead>
+            <tbody class="divide-y divide-hairline">
+              ${subs.map(s => `
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">${escapeHtml(s.name)}</td>
+                  <td class="p-3.5 text-slate">${escapeHtml(s.email)}</td>
+                  <td class="p-3.5 text-slate">${escapeHtml((s.interests || []).join(', '))}</td>
+                  <td class="p-3.5 text-slate">${escapeHtml(s.subscribedAt.slice(0, 10))}</td>
+                  <td class="p-3.5 text-right"><button type="button" onclick="removeSubscriber('${s.id}')" class="btn-gui btn-danger btn-sm">Delete</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('manual-sub-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const res = await subscribeUser({ name: document.getElementById('ms-name').value, email: document.getElementById('ms-email').value, interests: ['Sangha Updates'], consent: true });
+        if (!res.ok) showToast(res.error, 'error');
+        else { showToast('Subscriber added.'); renderAdminView(); }
+      };
+      document.getElementById('webhook-form').onsubmit = async (e) => {
+        e.preventDefault();
+        window.__CMS_STATE__.mailingWebhookUrl = document.getElementById('wh-url').value.trim();
+        await persistState('Updated mailing list webhook URL');
+        showToast('Webhook saved.');
+      };
+    }
+
+    // ==================== TAB 7: USERS & SECURITY ====================
+    window.deleteUser = async (id) => {
+      const users = window.__CMS_STATE__.users;
+      const target = users.find(u => u.id === id);
+      const adminCount = users.filter(u => u.role === 'Admin').length;
+      if (target?.role === 'Admin' && adminCount <= 1) {
+        showToast('Cannot delete the last Admin account.', 'error');
+        return;
+      }
+      if (id === currentAdminUser.id) {
+        showToast('Cannot delete your currently signed-in account.', 'error');
+        return;
+      }
+      window.__CMS_STATE__.users = users.filter(u => u.id !== id);
+      await persistState(`Deleted user ${target?.email}`);
+      showToast('User deleted.');
+      renderAdminView();
+    };
+
+    window.toggleUserRole = async (id) => {
+      const u = window.__CMS_STATE__.users.find(x => x.id === id);
+      if (!u) return;
+      if (u.role === 'Admin' && window.__CMS_STATE__.users.filter(x => x.role === 'Admin').length <= 1) {
+        showToast('At least one Admin is required.', 'error');
+        return;
+      }
+      u.role = u.role === 'Admin' ? 'Editor' : 'Admin';
+      await persistState(`Changed role for ${u.email} to ${u.role}`);
+      showToast(`Role updated to ${u.role}.`);
+      renderAdminView();
+    };
+
+    function renderUsersTab(main) {
+      const users = window.__CMS_STATE__.users;
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h1 class="font-heading text-3xl text-ink">Users &amp; Security</h1>
+          <button type="button" onclick="registerPasskeyForCurrentUser()" class="btn-gui btn-primary">Register New Passkey</button>
+        </div>
+
+        <form id="add-user-form" class="bg-white border border-hairline rounded-theme p-5 mb-6 grid sm:grid-cols-4 gap-3 items-end">
+          <div><label class="block text-xs font-medium text-slate mb-1">Full Name</label><input id="u-name" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+          <div><label class="block text-xs font-medium text-slate mb-1">Email</label><input id="u-email" type="email" required class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+          <div><label class="block text-xs font-medium text-slate mb-1">Password</label><input id="u-pass" type="password" required minlength="6" class="w-full text-sm px-3 py-2.5 min-h-[44px] border border-hairline rounded-theme" /></div>
+          <div class="flex gap-2">
+            <select id="u-role" class="text-sm px-2.5 py-2.5 min-h-[44px] border border-hairline rounded-theme bg-white"><option value="Admin">Admin</option><option value="Editor">Editor</option></select>
+            <button type="submit" class="btn-gui btn-primary flex-1">Add New</button>
+          </div>
+        </form>
+
+        <div class="space-y-3">
+          ${users.map(u => `
+            <div class="bg-white border border-hairline rounded-theme p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="font-medium text-sm text-ink">${escapeHtml(u.name)} <span class="text-[10px] uppercase px-2 py-0.5 ml-1 bg-linen text-maroon rounded-theme">${escapeHtml(u.role)}</span></p>
+                  <p class="text-xs text-slate">${escapeHtml(u.email)} · Passkeys: ${(u.passkeys || []).length}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="toggleUserRole('${u.id}')" class="btn-gui btn-secondary btn-sm">Switch Role</button>
+                  <button type="button" onclick="deleteUser('${u.id}')" class="btn-gui btn-danger btn-sm">Delete</button>
+                </div>
+              </div>
+              ${(u.passkeys || []).length ? `
+                <div class="mt-3 pt-3 border-t border-hairline space-y-1.5">
+                  ${u.passkeys.map(pk => `
+                    <div class="flex items-center justify-between text-xs bg-[#faf8f4] px-3 py-2 rounded-theme">
+                      <span>Passkey (${escapeHtml(pk.device)}) · Added ${escapeHtml(pk.createdAt)}</span>
+                      <button type="button" onclick="revokePasskey('${u.id}','${pk.id}')" class="text-red-700 hover:underline">Revoke</button>
+                    </div>
+                  `).join('')}
+                </div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('add-user-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('u-email').value.trim().toLowerCase();
+        if (window.__CMS_STATE__.users.some(u => u.email.toLowerCase() === email)) {
+          showToast('Email already exists.', 'error'); return;
+        }
+        const passwordHash = await sha256(document.getElementById('u-pass').value);
+        window.__CMS_STATE__.users.push({
+          id: 'usr-' + Date.now(),
+          name: document.getElementById('u-name').value.trim(),
+          email,
+          passwordHash,
+          role: document.getElementById('u-role').value,
+          passkeys: []
+        });
+        await persistState(`Added user ${email}`);
+        showToast('User added.');
+        renderAdminView();
+      };
+    }
+
+    // ==================== GLOBAL EVENTS & BOOT ====================
+    window.closeMobileDrawer = () => document.getElementById('mobile-drawer-overlay').classList.add('hidden');
+    document.getElementById('mobile-menu-toggle').addEventListener('click', () => document.getElementById('mobile-drawer-overlay').classList.remove('hidden'));
+
+    document.getElementById('inquiry-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const email = document.getElementById('inq-email').value.trim();
+      const note = document.getElementById('inq-note').value.trim();
+      const eventTitle = document.getElementById('inq-title').textContent;
+      if (serverMode) {
+        try { await api('/api/inquiry', { method: 'POST', body: { name, email, note, eventTitle } }); }
+        catch (err) { showToast('The inquiry was not sent: ' + err.message, 'error'); return; }
+        closeInquiryModal();
+        showToast(`Thank you, ${name}. Your inquiry has been recorded.`);
+        return;
+      }
+      window.__CMS_STATE__.inquiries = window.__CMS_STATE__.inquiries || [];
+      window.__CMS_STATE__.inquiries.unshift({ id: 'inq-' + Date.now(), eventTitle, name, email, note, createdAt: new Date().toISOString() });
+      await persistState(`Event inquiry from ${name} for ${eventTitle}`);
+      closeInquiryModal();
+      showToast(`Thank you, ${name}. Your inquiry has been recorded.`);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+      if (e.key === 'Escape') { closeLightbox(); closeArticleReader(); closeInquiryModal(); closeMobileDrawer(); }
+      else if (lbOpen && e.key === 'ArrowRight') stepLightbox(1);
+      else if (lbOpen && e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    function renderAll() {
+      renderPublicSite();
+      if (currentAdminUser) renderAdminView();
+    }
+
+    // Initialize App
+    (async function boot() {
+      await detectServer();
+      let published = null;
+      if (serverMode) {
+        try { const r = await api('/api/content'); published = typeof r.payload === 'string' ? JSON.parse(r.payload) : r.payload; } catch (e) {}
+      } else {
+        try { const r = await fetch('content/site.json', { cache: 'no-store' }); if (r.ok) published = await r.json(); } catch (e) {}
+      }
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+      const editingHere = !serverMode && saved && localStorage.getItem(STORAGE_KEY + '_unpublished') === '1';
+      const startState = serverMode
+        ? (published ? mergeState(published) : JSON.parse(JSON.stringify(DEFAULT_STATE)))
+        : (editingHere ? mergeState(saved) : (published ? mergeState({ ...(saved || {}), ...published }) : (saved ? mergeState(saved) : JSON.parse(JSON.stringify(DEFAULT_STATE)))));
+      startState.subscribers = startState.subscribers || [];
+      startState.inquiries = startState.inquiries || [];
+      window.__CMS_STATE__ = await ensureSeedUsers(startState);
+      if (serverMode) syncStatus = 'Live server'; else saveLocal();
+
+      // Restore admin session if active
+      if (serverMode) {
+        if (localStorage.getItem(TOKEN_KEY)) {
+          try { currentAdminUser = (await api('/api/auth/me')).user; } catch (e) { localStorage.removeItem(TOKEN_KEY); currentAdminUser = null; }
+        }
+      } else {
+        const savedUserId = sessionStorage.getItem(SESSION_KEY);
+        if (savedUserId) currentAdminUser = window.__CMS_STATE__.users.find(u => u.id === savedUserId) || null;
+      }
+
+      window.__CMS__ = {
+        api, escapeHtml, persistState, renderAdminView, renderPublicSite, publicPayload, saveLocal,
+        get serverMode() { return serverMode; }, get serverInfo() { return serverInfo; }, get serverBase() { return SERVER_BASE; },
+        get user() { return currentAdminUser; }, storageKey: STORAGE_KEY
+      };
+      document.dispatchEvent(new CustomEvent('yingrig-ready'));
+      renderAll();
+    })();
+  </script>
+  <script type="module" src="crm.js"></script>
+</body>
+</html>
