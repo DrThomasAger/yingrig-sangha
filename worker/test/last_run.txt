@@ -1,0 +1,103 @@
+Yingrig Sangha server checks against http://127.0.0.1:8787 on 2026-12-14T09:56:45.127744500Z
+PASS health answers ok, a version and the mail provider
+PASS CORS preflight answers 204 with the allowed methods and headers
+PASS CORS header is on an ordinary answer
+PASS an unknown address answers 404 with ok false and CORS
+PASS sign in with a wrong password answers 401
+PASS the first Admin is created from ADMIN_EMAIL and ADMIN_PASSWORD and signs in
+PASS auth/me answers the signed in Admin
+PASS auth/me without a token answers 401
+PASS an Admin creates an Editor account
+PASS a second account with the same email answers 409
+PASS the Editor signs in
+PASS an Admin lists the accounts
+PASS an Editor listing accounts answers 403
+PASS an Editor reading mail settings answers 403
+PASS an Editor reading the outbox answers 403
+PASS an Admin renames an account with PATCH
+PASS an account changes its own password and signs in with the new one
+PASS a password change with the wrong current password answers 400
+PASS the last Admin cannot be removed
+PASS the last Admin keeps the Admin role
+PASS a second Admin can be added and removed
+PASS an Editor saves the website content
+PASS public content answers the saved payload
+PASS users, subscribers, campaigns, settings, mailingWebhookUrl, activityLog and inquiries are stripped
+PASS a second save answers ok
+PASS history lists both saves newest first with savedAt and savedBy
+PASS saving content without signing in answers 401
+PASS an Editor restoring a version answers 403
+PASS an Admin restores the first version
+PASS after the restore the public content is the first version again
+PASS a payload over a million characters is saved in parts and read back whole
+PASS the website itself is served by the same Worker
+PASS an Admin saves mail settings
+PASS settings show the API key only as configured true
+PASS an unknown mail provider answers 400
+PASS health shows the log provider as configured
+PASS public subscribe with double opt-in answers pending
+PASS a confirmation mail with the confirm address is written to the outbox
+PASS the confirm address answers an HTML page
+PASS after confirming the subscriber is subscribed
+PASS the subscriber object carries every field of API.md
+PASS the welcome mail is sent with merge tags filled
+PASS the welcome mail carries the unsubscribe footer, footer address and List-Unsubscribe header
+PASS subscribing a known email again updates instead of duplicating
+PASS an unknown confirm token answers 404
+PASS the unsubscribe page answers HTML with a button
+PASS posting to the unsubscribe address sets status unsubscribed
+PASS subscribe allows 10 per email address per hour and answers 429 on the 11th
+PASS csv import adds two and skips the line without an address
+PASS importing the same csv again updates the two
+PASS subscribers filter by tag and status with a total
+PASS subscribers page through results with size
+PASS export answers a csv with the imported people
+PASS export without signing in answers 401
+PASS tags answer each tag with its count
+PASS an Editor adds a subscriber
+PASS an Editor updates a subscriber with PATCH
+PASS an unknown subscriber status answers 400
+PASS an Editor deletes a subscriber, and deleting again answers 404
+PASS listing subscribers without signing in answers 401
+PASS a public event inquiry answers ok
+PASS a new person from an inquiry becomes a contact tagged with the event
+PASS an inquiry from a known subscriber keeps the status and adds the tag
+PASS an Editor lists inquiries with every field
+PASS listing inquiries without signing in answers 401
+PASS an Editor deletes an inquiry
+PASS an Editor creates a draft campaign with every field of API.md
+PASS campaigns list includes the new campaign
+PASS a draft campaign is edited with PATCH
+PASS a campaign is read by its id
+PASS recipients count the subscribed people of the tag segment
+PASS a segment matching all tags narrows the recipients
+PASS a campaign is duplicated as a new draft
+PASS a test mail is sent
+PASS the test mail is in the outbox with a [Test] subject
+PASS sending to the tag segment queues two recipients
+PASS each recipient of the segment receives the campaign
+PASS merge tags are filled in the subject and html in the outbox
+PASS the campaign mail has the open pixel, tracked links, footer and List-Unsubscribe header
+PASS people outside the segment receive nothing
+PASS the campaign is marked sent with sentAt
+PASS a sent campaign cannot be edited
+PASS a sent campaign cannot be sent twice
+PASS the open pixel answers a gif
+PASS the click address redirects to the original link
+PASS a click address with an unknown send answers 404 and does not redirect
+PASS the report counts recipients, sent and failed
+PASS the report counts the opens and the unique open
+PASS the report counts the click and its link
+PASS the report counts the unsubscribe from the campaign mail
+PASS the duplicate is pointed at another tag
+PASS a campaign is scheduled for later
+PASS a scheduled campaign is unscheduled back to draft
+PASS the cron leaves a campaign that is not yet due
+PASS the cron handler sends a scheduled campaign that is due (River, since Maple unsubscribed)
+PASS the scheduled mails have NAME filled
+PASS a campaign is deleted
+PASS campaigns without signing in answer 401
+PASS the outbox answers the newest log provider mails with their fields
+PASS removing an account also ends its sessions
+PASS sign out ends the session
+TOTAL 101 of 101 checks pass

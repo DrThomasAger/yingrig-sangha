@@ -1,0 +1,28 @@
+{
+  // Yingrig Sangha, one Worker serving the website (../site), its editor and the API in ../API.md.
+  "name": "yingrig-sangha",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yingrig-sangha",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "ADMIN_EMAIL": "admin@yingrigsangha.org",
+    "SITE_ORIGIN": "*"
+  }
+  // Secrets, set with wrangler secret put, never written here: ADMIN_PASSWORD, MAIL_API_KEY.
+}

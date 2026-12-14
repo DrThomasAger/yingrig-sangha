@@ -377,7 +377,7 @@ async function renderSettings(main) {
         <div><label class="${label}">Sending service</label><select name="provider" class="${input}">
           ${[['log', 'Outbox only (nothing leaves the server)'], ['resend', 'Resend'], ['brevo', 'Brevo'], ['webhook', 'Webhook (for example a Make scenario)']].map(([v, t]) => `<option value="${v}" ${s.provider === v ? 'selected' : ''}>${t}</option>`).join('')}
         </select></div>
-        <div><label class="${label}">Service key ${s.apiKey && s.apiKey.configured ? '(saved, enter a new one to change it)' : '(not saved yet)'}</label><input name="apiKey" type="password" autocomplete="new-password" class="${input}" /></div>
+        <div><label class="${label}">Service key ${s.configured ? '(saved, enter a new one to change it)' : '(not saved yet)'}${s.mailReady === false && s.provider !== 'log' ? ' · add a from address on a domain the service has verified' : ''}</label><input name="apiKey" type="password" autocomplete="new-password" class="${input}" /></div>
         <div class="sm:col-span-2"><label class="${label}">Webhook address</label><input name="webhookUrl" type="url" value="${esc(s.webhookUrl)}" class="${input}" placeholder="https://hook.eu1.make.com/..." /></div>
       </div>
       <div class="${card} space-y-3">
