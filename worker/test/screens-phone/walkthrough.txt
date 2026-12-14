@@ -1,0 +1,33 @@
+screenshot 01-public-top
+server mode: true
+page wider than the screen: false
+signup feedback: Almost there: Thank you, Lotus Light. A confirmation mail is on its way to lotus.light@example.org. Open it and press the link to join the list.
+screenshot 02-public-signup
+signed in as: Admin (Admin)
+screenshot 03-admin-dashboard
+tab articles: Articles & Teachings
+screenshot 04-tab-articles
+tab pages: Pages & Content Organization
+screenshot 04-tab-pages
+tab media: Media Library
+screenshot 04-tab-media
+tab styles: Styles & Theme Editor
+screenshot 04-tab-styles
+tab mailing: Audience (11)
+screenshot 04-tab-mailing
+tab campaigns: Campaigns
+screenshot 04-tab-campaigns
+tab mailsettings: Mail & Publishing
+screenshot 04-tab-mailsettings
+tab users: Users & Security
+screenshot 04-tab-users
+screenshot 05-campaign-editor
+screenshot 06-campaign-report
+report heading: Golden Mountain Retreat, the dates are set, *|FNAME|*
+outbox entries: 40
+screenshot 07-outbox
+audience has lotus.light: true
+screenshot 08-audience
+hero after reload contains ✦: true
+screenshot 09-public-after-edit
+errors: console: Permissions policy violation: compute-pressure is not allowed in this document.

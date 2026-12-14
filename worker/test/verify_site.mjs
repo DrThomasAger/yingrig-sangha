@@ -11,7 +11,10 @@ const log = [];
 const say = (s) => { log.push(s); console.log(s); };
 
 const browser = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-position=40,40', '--window-size=1400,950'] });
-const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
+const phone = process.argv[4] === 'phone';
+const page = await browser.newPage(phone
+  ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+  : { viewport: { width: 1360, height: 860 } });
 const errors = [];
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -25,6 +28,8 @@ say('server mode: ' + mode);
 
 // public signup
 await page.locator('#ml-name').scrollIntoViewIfNeeded();
+const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+say('page wider than the screen: ' + wide);
 await page.fill('#ml-name', 'Lotus Light');
 await page.fill('#ml-email', 'lotus.light@example.org');
 await page.check('#ml-consent');
