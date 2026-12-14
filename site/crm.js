@@ -93,7 +93,7 @@ async function renderAudience(main) {
 
   body.innerHTML = `
     <div class="grid lg:grid-cols-3 gap-3 mb-4">
-      <form id="add-contact" class="${card} lg:col-span-2 grid sm:grid-cols-4 gap-2 items-end">
+      <form id="add-contact" class="${card} lg:col-span-2 grid sm:grid-cols-4 gap-2 items-end self-start">
         <div><label class="${label}">Name</label><input id="ac-name" class="${input}" /></div>
         <div><label class="${label}">Email</label><input id="ac-email" type="email" required class="${input}" /></div>
         <div><label class="${label}">Tags (commas)</label><input id="ac-tags" class="${input}" /></div>

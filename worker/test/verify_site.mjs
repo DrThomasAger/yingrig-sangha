@@ -1,6 +1,7 @@
 // Headful walk-through of the Yingrig Sangha website and its editor, against the local server.
 // Run with: node verify_site.mjs <base address> <out folder>
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('C:/Users/hanjo/AppData/Roaming/npm/node_modules/')('playwright');
 import fs from 'node:fs';
 
 const base = process.argv[2] || 'http://127.0.0.1:8787/';
@@ -9,7 +10,7 @@ fs.mkdirSync(out, { recursive: true });
 const log = [];
 const say = (s) => { log.push(s); console.log(s); };
 
-const browser = await chromium.launch({ headless: false, args: ['--window-position=40,40', '--window-size=1400,950'] });
+const browser = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-position=40,40', '--window-size=1400,950'] });
 const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
 const errors = [];
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));

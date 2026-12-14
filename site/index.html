@@ -1436,6 +1436,8 @@
     };
 
     function renderAdminView() {
+      const syncBadge = document.getElementById('admin-sync-badge');
+      if (syncBadge) syncBadge.textContent = `Storage: ${serverMode ? 'Live server' : 'This browser'}`;
       document.querySelectorAll('.admin-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === activeAdminTab;
         btn.className = `admin-nav-btn w-full btn-gui !justify-start ${active ? 'btn-primary' : 'btn-secondary border-transparent'}`;
@@ -2191,6 +2193,9 @@
       }
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+      // Content that is not in the website's own form (for example a fresh server) is set aside for the built-in content.
+      const siteShaped = (p) => p && typeof p === 'object' && p.content && typeof p.content === 'object' && Array.isArray(p.sections) && p.sections.every(s => s && s.id && 'visible' in s);
+      if (!siteShaped(published)) published = null;
       const editingHere = !serverMode && saved && localStorage.getItem(STORAGE_KEY + '_unpublished') === '1';
       const startState = serverMode
         ? (published ? mergeState(published) : JSON.parse(JSON.stringify(DEFAULT_STATE)))
