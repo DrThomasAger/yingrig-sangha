@@ -1,0 +1,270 @@
+{
+  "styles": {
+    "bgPaper": "#f6f3ec",
+    "bgLinen": "#ede7da",
+    "textInk": "#1e1b18",
+    "accentMaroon": "#6b1e1c",
+    "accentBrass": "#87652c",
+    "fontHeading": "'EB Garamond', Georgia, serif",
+    "fontBody": "'EB Garamond', Georgia, serif",
+    "baseSize": 17,
+    "radius": 3,
+    "customCss": ""
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Overview",
+      "visible": true
+    },
+    {
+      "id": "vision",
+      "label": "Vision & Mission",
+      "visible": true
+    },
+    {
+      "id": "lineage",
+      "label": "Teachers & Lineage",
+      "visible": true
+    },
+    {
+      "id": "recordings",
+      "label": "Recordings & Articles",
+      "visible": true
+    },
+    {
+      "id": "gallery",
+      "label": "Archival Gallery",
+      "visible": true
+    },
+    {
+      "id": "witnesses",
+      "label": "Witness Quotes",
+      "visible": true
+    },
+    {
+      "id": "events",
+      "label": "Events & Retreats",
+      "visible": true
+    },
+    {
+      "id": "sangha",
+      "label": "Sangha Directory",
+      "visible": true
+    },
+    {
+      "id": "mailing",
+      "label": "Mailing List",
+      "visible": true
+    }
+  ],
+  "content": {
+    "siteTitle": "Yingrig Sangha",
+    "siteTibetan": "དབྱིངས་རིག",
+    "heroTibetan": "དབྱིངས་རིག ༔ གླིང་གེ་སར།",
+    "heroKicker": "Non-Monastic Vajrayana · Dzogchen · Ling Gesar Transmission",
+    "heroTitle": "Bar-ché Dorje & the Yingrig Sangha",
+    "heroLead": "A non-monastic householder community (gö-kar chang-lo’i dé) rooted in authentic Tibetan Buddhist practice, the Ling Gesar warriorship transmission, and the direct integration of Dzogchen awareness (dbyings rig) into ordinary life.",
+    "heroBody": "Guided by Dutch Lama and martial artist Bar-ché Dorje (formerly known online as yingrig / barch3n) alongside Lama Mé-sèl Gyalmo, the Sangha gathers in Finland, the Netherlands, across Europe, and online.",
+    "heroImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_Gruschke.jpg",
+    "heroImageCaption": "Traditional Tibetan mural depicting King Gesar of Ling. Photo: Andreas Gruschke, 2003.",
+    "visionTitle": "Ordinary Life as the Ground of Awakening",
+    "visionIntro": "The non-monastic ngakpa tradition does not withdraw from family, work, or society. It works directly with the raw material of human life—emotion, physicality, responsibility, and clarity—without pretension or theatricality.",
+    "teachersTitle": "Lama Bar-ché Dorje & Lama Mé-sèl Gyalmo",
+    "teacher1Name": "Lama Bar-ché Dorje (Yingrig)",
+    "teacher1Bio": "A Dutch Lama and martial artist whose path began in the Netherlands with early Catholic roots, Indonesian Pencak Silat instruction, and study of Kebatinan. He trained under Ngak’chang Rinpoche in the Aro gTér lineage, spent formative time in Nepal with the wandering ngakpa Kyabjé Künzang Dorje Rinpoche—receiving Ling Gesar robes and implements—and teaches Gar-tak, sKu-mNyé, and non-monastic Dzogchen.",
+    "teacher2Name": "Lama Mé-sèl Gyalmo",
+    "teacher2Bio": "Partner and co-teacher alongside Bar-ché Dorje in Finland and across Europe. Together they have guided householder students in Northern Europe and named the Finnish archipelago practice sanctuary Long’ying ö-ché (the vast dimension of expansive clear light)."
+  },
+  "lineage": [
+    {
+      "id": "lin-1",
+      "era": "Epic & Terma Root",
+      "title": "King Gesar of Ling (གླིང་གེ་སར།)",
+      "summary": "Revered in Tibetan Buddhism as an enlightened warrior-king, protector, and emanation of Padmasambhava embodying fearless compassion."
+    },
+    {
+      "id": "lin-2",
+      "era": "19th–20th Century",
+      "title": "Rang-rig Togden & Khyungchen Aro Lingma (1886–1923)",
+      "summary": "Visionary non-monastic masters of the Kham ngakpa tradition associated with the Ling Gesar warriorship teachings and the Aro gTér."
+    },
+    {
+      "id": "lin-3",
+      "era": "Nepal · Living Transmission",
+      "title": "Kyabjé Künzang Dorje Rinpoche",
+      "summary": "Wandering ngakpa master in Nepal known for his direct, wrathful compassion, with whom Bar-ché Dorje spent formative years and received Ling Gesar robes and implements."
+    },
+    {
+      "id": "lin-4",
+      "era": "Contemporary Householder Sangha",
+      "title": "Yingrig Sangha (Finland, Netherlands & Online)",
+      "summary": "A grounded Northern European and international householder community dedicated to unadorned Vajrayana and Dzogchen practice."
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-aro-excerpt",
+      "title": "On the Iconography of Rang-rig Togden & the Gö-kar Chang-lo’i Dé",
+      "author": "Naljorpa Bar-ché Dorje",
+      "date": "2019-11-12",
+      "category": "Archival Excerpt",
+      "status": "Published",
+      "coverImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Padmasambhava_with_Rainbow_Body_-_19th_century_Tibetan_thangka.jpg",
+      "body": "<blockquote>“This special appearance is characteristic of the gö-kar chang-lo’i dé...”</blockquote><p>Published in the <em>Aro Encyclopaedia</em>, this archival note by Bar-ché Dorje addresses the traditional iconography of Rang-rig Togden and the visual hallmarks of the white-robed, uncut-hair ngakpa lineage.</p><p><strong>Archival Notice:</strong> Additional written teachings and transcripts are reserved for Lama Bar-ché Dorje to publish directly via the Admin Panel.</p>"
+    },
+    {
+      "id": "art-gv-21",
+      "title": "Guru Viking Podcast Ep. 21: The Dutch Lama — Chapter Guide",
+      "author": "Archival Record",
+      "date": "2019-12-23",
+      "category": "Recorded Teaching",
+      "status": "Published",
+      "coverImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Stupa_and_Butter_Lamp.jpg",
+      "body": "<p>In this conversation with Steve James, Bar-ché Dorje discusses his early background in Catholicism and martial arts, Pencak Silat and Kebatinan, his training in Tibetan Buddhism, his time in Nepal with Kyabjé Künzang Dorje Rinpoche, and the Ling Gesar Terma of warriorship.</p>"
+    },
+    {
+      "id": "art-gv-36",
+      "title": "Guru Viking Podcast Ep. 36: Practice in Times of Uncertainty",
+      "author": "Archival Record",
+      "date": "2020-03-21",
+      "category": "Recorded Teaching",
+      "status": "Published",
+      "coverImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Guru_Lhakhang_Monastery,_Boudhanath.jpg",
+      "body": "<p>Recorded in March 2020, Bar-ché Dorje shares grounded, practical guidance for working with fear and isolation, discusses mantra accumulation, and sings the Yeshe Tsogyal Mantra.</p>"
+    }
+  ],
+  "media": [
+    {
+      "id": "med-1",
+      "title": "Traditional Tibetan Mural of King Gesar of Ling",
+      "category": "Ling Gesar",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_Gruschke.jpg",
+      "caption": "Traditional Tibetan wall painting depicting King Gesar of Ling.",
+      "attribution": "Andreas Gruschke, 2003 · Wikimedia Commons"
+    },
+    {
+      "id": "med-2",
+      "title": "Statue of King Gesar, Tawo Town, Golok, Tibet",
+      "category": "Ling Gesar",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_King_Gesar_(cropped).JPG",
+      "caption": "Statue of King Gesar in Tawo town, Machen County, Golok, Tibet.",
+      "attribution": "Hana Cincerova, 2013 · Wikimedia Commons"
+    },
+    {
+      "id": "med-3",
+      "title": "Gesar of Ling Riding a Deer (Historical Distemper Painting)",
+      "category": "Ling Gesar",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gesar_of_Ling_riding_a_deer._Distemper_painting._Wellcome_L0040371.jpg",
+      "caption": "Historical Tibetan distemper painting of Gesar of Ling.",
+      "attribution": "Wellcome Collection L0040371 · CC BY 4.0"
+    },
+    {
+      "id": "med-4",
+      "title": "Padmasambhava with Rainbow Body (19th-Century Thangka)",
+      "category": "Nepal & Lineage",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Padmasambhava_with_Rainbow_Body_-_19th_century_Tibetan_thangka.jpg",
+      "caption": "19th-century Tibetan thangka depicting Padmasambhava (Guru Rinpoche).",
+      "attribution": "Public Domain · Wikimedia Commons"
+    },
+    {
+      "id": "med-5",
+      "title": "Boudhanath Stupa and Butter Lamp Offering, Kathmandu",
+      "category": "Nepal & Lineage",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Stupa_and_Butter_Lamp.jpg",
+      "caption": "Boudhanath Stupa and butter lamp offering, Kathmandu, Nepal.",
+      "attribution": "Gaurav Dhwaj Khadka, 2022 · Wikimedia Commons"
+    },
+    {
+      "id": "med-6",
+      "title": "Guru Lhakhang Monastery, Boudhanath, Kathmandu",
+      "category": "Nepal & Lineage",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guru_Lhakhang_Monastery,_Boudhanath.jpg",
+      "caption": "Guru Lhakhang Monastery at Boudhanath, Kathmandu, Nepal.",
+      "attribution": "Bernard Gagnon, 2018 · Wikimedia Commons"
+    },
+    {
+      "id": "med-7",
+      "title": "Drak Yerpa, Tibet — Gesar’s Arrow Holes (1993)",
+      "category": "Sacred Sites",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gesar's_arrow_holes,_Yerpa_1993.JPG",
+      "caption": "Sacred rock formation known as Gesar’s arrow holes at Drak Yerpa, Tibet.",
+      "attribution": "Documentary photograph, 1993 · Wikimedia Commons"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "wit-1",
+      "meta": "Student Testimony · Finland · July 7, 2020",
+      "quote": "“The island is called Long’ying ö-ché — the vast dimension of expansive clear light — named by my teachers, Mé-sèl Gyalmo and Bar-ché Dorje. Quite a name, but amazingly true. The island has some wonderful qualities that support my buddhist practice.”",
+      "source": "Rang bZhin · fysioacusa.fi"
+    },
+    {
+      "id": "wit-2",
+      "meta": "Podcast Introduction · Dec 2019 & Mar 2020",
+      "quote": "“Bar-ché Dorje, a Dutch Lama in the Aro gTer tradition of Tibetan Buddhism... We hear stories of the infamous wrathful teaching style of the wandering Ngakpa Kunzang Dorje Rinpoche, with whom Bar-ché Dorje spent a great deal of time in Nepal.”",
+      "source": "Steve James · Guru Viking Podcast"
+    },
+    {
+      "id": "wit-3",
+      "meta": "Journal Record · Vol. 12.1, 2026",
+      "quote": "Documents Bar-ché Dorjé’s background as a teacher of Indonesian Pencak Silat and records his receipt of Ling Gésar robes and implements directly from Kyabjé Künzang Dorje Rinpoche.",
+      "source": "The Arrow Journal · arrow-journal.org"
+    },
+    {
+      "id": "wit-4",
+      "meta": "Lineage Master in Nepal · Wisdom Eccentrics",
+      "quote": "“Vajrayana is not ordinary and so ordinary language cannot be used. Vajrayana is the poetry of existence.”",
+      "source": "Kyabjé Künzang Dorje Rinpoche"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Long’ying ö-ché Island Practice",
+      "region": "Finland",
+      "date": "Dates to be confirmed",
+      "location": "Finnish Archipelago",
+      "description": "Quiet residential meditation and yogic practice on the Finnish island named by Mé-sèl Gyalmo and Bar-ché Dorje."
+    },
+    {
+      "id": "evt-2",
+      "title": "Netherlands & European Gathering",
+      "region": "Netherlands",
+      "date": "Dates to be confirmed",
+      "location": "Amsterdam / Utrecht, Netherlands",
+      "description": "Weekend in-person teaching, direct Q&A, and embodied martial/yogic practice (sKu-mNyé and Gar-tak)."
+    },
+    {
+      "id": "evt-3",
+      "title": "Monthly Online Practice & Study",
+      "region": "Online Europe",
+      "date": "Monthly · Schedule TBA",
+      "location": "Live Online",
+      "description": "Regular online sitting, mantra recitation, and open discussion connecting Sangha members across Europe and abroad."
+    }
+  ],
+  "sangha": [
+    {
+      "id": "sng-1",
+      "name": "Helsinki & Archipelago Practice Group",
+      "region": "Finland",
+      "role": "Regional Hub",
+      "description": "Householder practitioners gathering in Southern Finland and seasonally at Long’ying ö-ché."
+    },
+    {
+      "id": "sng-2",
+      "name": "Amsterdam & Utrecht Study Circle",
+      "region": "Netherlands",
+      "role": "Regional Hub",
+      "description": "Dutch practitioners meeting for silent sitting, Ling Gesar study, and embodied movement practice."
+    },
+    {
+      "id": "sng-3",
+      "name": "European Online Sangha",
+      "region": "Online Europe",
+      "role": "Online Circle",
+      "description": "Connecting students across Germany, UK, Scandinavia, and North America for monthly live practice."
+    }
+  ]
+}

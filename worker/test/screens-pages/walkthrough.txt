@@ -1,0 +1,25 @@
+screenshot 01-public-top
+server mode: false
+signup feedback: Confirmed: Thank you, Lotus Light. Your subscription (lotus.light@example.org) was recorded on 14/12/2026, 11:10:16.
+screenshot 02-public-signup
+signed in as: Lama Bar-ché Dorje (Admin)
+screenshot 03-admin-dashboard
+tab articles: Articles & Teachings
+screenshot 04-tab-articles
+tab pages: Pages & Content Organization
+screenshot 04-tab-pages
+tab media: Media Library
+screenshot 04-tab-media
+tab styles: Styles & Theme Editor
+screenshot 04-tab-styles
+tab mailing: Mailing List (3)
+screenshot 04-tab-mailing
+tab campaigns: Campaigns
+screenshot 04-tab-campaigns
+tab mailsettings: Mail & Publishing
+screenshot 04-tab-mailsettings
+tab users: Users & Security
+screenshot 04-tab-users
+hero after reload contains ✦: true
+screenshot 09-public-after-edit
+errors: console: Failed to load resource: the server responded with a status of 404 () | console: Failed to load resource: the server responded with a status of 404 () | console: Failed to load resource: the server responded with a status of 404 ()
