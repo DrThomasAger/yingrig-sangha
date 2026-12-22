@@ -5,7 +5,7 @@ site (pages, sections, articles, recordings, gallery, events, witnesses, directo
 styles and theme) is edited from the **Admin** screen of the site itself, and the
 mailing tools copy what MailChimp offers.
 
-## What is in the repository
+## Repository Contents
 
 | Folder | What it is |
 | --- | --- |

@@ -7,7 +7,7 @@ inquiries, campaigns with segments, test mails, batch sending, scheduling, open 
 tracking and reports. Data lives in a D1 database. There is no build step and no runtime
 npm dependency, the source is JavaScript modules in `src/`, run by the Worker as written.
 
-## What is where
+## File Locations
 
 | File | What it does |
 |---|---|
