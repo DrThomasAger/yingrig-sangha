@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bar-ché Dorje &amp; the Yingrig Sangha · Ling Gesar &amp; Non-Monastic Vajrayana</title>
   <meta name="description" content="Archival website and CMS for Lama Bar-ché Dorje (Yingrig) and the Yingrig Sangha — authentic Tibetan Buddhist tradition, Ling Gesar warriorship, and non-monastic ngakpa practice." />
+  <link rel="alternate" hreflang="en" href="https://drthomasager.github.io/yingrig-sangha/" />
+  <link rel="alternate" hreflang="nl" href="https://drthomasager.github.io/yingrig-sangha/?lang=nl" />
+  <link rel="alternate" hreflang="fi" href="https://drthomasager.github.io/yingrig-sangha/?lang=fi" />
+  <link rel="alternate" hreflang="de" href="https://drthomasager.github.io/yingrig-sangha/?lang=de" />
+  <link rel="alternate" hreflang="sv" href="https://drthomasager.github.io/yingrig-sangha/?lang=sv" />
+  <link rel="alternate" hreflang="x-default" href="https://drthomasager.github.io/yingrig-sangha/" />
 
   <!-- Fonts: EB Garamond (editorial), Noto Serif Tibetan (script), Inter (UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -126,6 +132,14 @@
       transition: width 0.2s ease;
     }
     .nav-link:hover::after { width: 100%; }
+    #desktop-nav .nav-link { min-height: 34px; white-space: nowrap; }
+    #desktop-nav .nav-link::after { bottom: 5px; }
+    @media (min-width: 1280px) { #public-sections > section { scroll-margin-top: 3rem; } }
+
+    /* Language menu, a button with the browser's own list over it */
+    .language-menu { position: relative; }
+    .language-menu select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+    .language-menu:focus-within { outline: 2px solid var(--accent-maroon); outline-offset: 2px; }
 
     .timestamp-btn.active-ts {
       background-color: var(--accent-maroon);
@@ -174,16 +188,19 @@
             <span id="header-title" class="font-heading text-lg sm:text-xl font-medium tracking-tight text-ink">Yingrig Sangha</span>
           </a>
 
-          <!-- Dynamic Desktop Navigation -->
-          <nav id="desktop-nav" class="hidden xl:flex items-center gap-4 font-ui text-[11px] font-medium tracking-[0.08em] uppercase text-slate"></nav>
-
           <!-- Header Actions -->
           <div class="flex items-center gap-2">
             <a href="#sec-mailing" class="hidden sm:inline-flex btn-gui btn-primary !min-h-[38px] !px-3.5 text-xs">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               <span>Join Mailing List</span>
             </a>
-            <button type="button" onclick="openAdminPanel()" class="btn-gui btn-secondary !min-h-[38px] !px-3 text-xs">
+            <label class="language-menu btn-gui btn-secondary !min-h-[38px] !px-3 text-xs" data-language-menu translate="no">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.7"/><path stroke-linecap="round" stroke-width="1.7" d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.500 5.600 12 3z"/></svg>
+              <span class="sm:hidden" data-language-code>EN</span>
+              <span class="hidden sm:inline" data-language-name>English</span>
+              <select aria-label="Language"></select>
+            </label>
+            <button type="button" onclick="openAdminPanel()" class="hidden sm:inline-flex btn-gui btn-secondary !min-h-[38px] !px-3 text-xs">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               <span>Admin</span>
             </button>
@@ -192,6 +209,9 @@
             </button>
           </div>
         </div>
+
+        <!-- Dynamic Desktop Navigation -->
+        <nav id="desktop-nav" class="hidden xl:flex flex-wrap items-center justify-between gap-x-4 pb-1.5 -mt-1.5 font-ui text-[11px] font-medium tracking-[0.05em] uppercase text-slate"></nav>
       </div>
     </header>
 
@@ -206,6 +226,11 @@
           <nav id="mobile-nav" class="flex flex-col gap-0.5 font-ui text-xs uppercase tracking-[0.09em] text-slate"></nav>
         </div>
         <div class="pt-4 border-t border-hairline space-y-2">
+          <label class="language-menu btn-gui btn-secondary w-full" data-language-menu translate="no">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.7"/><path stroke-linecap="round" stroke-width="1.7" d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.500 5.600 12 3z"/></svg>
+            <span data-language-name>English</span>
+            <select aria-label="Language"></select>
+          </label>
           <a href="#sec-mailing" onclick="closeMobileDrawer()" class="btn-gui btn-primary w-full">Join Mailing List</a>
           <button type="button" onclick="closeMobileDrawer(); openAdminPanel();" class="btn-gui btn-secondary w-full">Admin Panel</button>
         </div>
@@ -233,6 +258,7 @@
             </p>
           </div>
         </div>
+        <p data-translation-note class="hidden pt-6 font-ui text-[11px] text-slate">Translated from English with the help of AI. The English text is the original.</p>
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-ui text-[11px] text-slate">
           <p>&copy; <span id="footer-year">2026</span> Yingrig Sangha · Archival Edition</p>
           <div class="flex items-center gap-4">
@@ -408,6 +434,8 @@
   <!-- APPLICATION LOGIC, SHA-256 AUTH, WEBAUTHN & FIRESTORE PERSISTENCE      -->
   <!-- ====================================================================== -->
   <script src="config.js"></script>
+  <script src="translations.js"></script>
+  <script src="languages.js"></script>
   <script type="module">
     // The Canvas preview's Firebase storage is replaced by the Yingrig Sangha server (worker/ and API.md).
 
@@ -1210,7 +1238,9 @@
     };
 
     window.openInquiryModal = (title) => {
-      document.getElementById('inq-title').textContent = title;
+      const heading = document.getElementById('inq-title');
+      heading.textContent = title;
+      heading.dataset.eventTitle = title; // the inquiry is stored under the English title in every language
       document.getElementById('inquiry-form').reset();
       const m = document.getElementById('inquiry-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
@@ -2155,7 +2185,7 @@
       const name = document.getElementById('inq-name').value.trim();
       const email = document.getElementById('inq-email').value.trim();
       const note = document.getElementById('inq-note').value.trim();
-      const eventTitle = document.getElementById('inq-title').textContent;
+      const eventTitle = document.getElementById('inq-title').dataset.eventTitle;
       if (serverMode) {
         try { await api('/api/inquiry', { method: 'POST', body: { name, email, note, eventTitle } }); }
         catch (err) { showToast('The inquiry was not sent: ' + err.message, 'error'); return; }

@@ -29,6 +29,25 @@ Edits are kept in the editor's browser and the **Mail & Publishing** screen publ
 them to this repository with a GitHub access key, and Pages shows them within a
 minute. The mailing screens explain that they need the server.
 
+## Languages
+
+The public site is in English, Dutch, Finnish, German and Swedish. Visitors choose from the
+menu in the header, and each language has its own address to share, for example
+`https://drthomasager.github.io/yingrig-sangha/?lang=nl` (`fi`, `de`, `sv`). The editor is
+in English.
+
+| File | What it is |
+| --- | --- |
+| `site/translations.js` | Every text in all five languages, looked up by its English wording |
+| `site/languages.js` | The menu and the lookup |
+| `worker/test/verify_languages.mjs` | Opens every language on a wide window and a phone, and lists any text without a translation |
+
+To improve a translation, change its line in `site/translations.js` and push. When an English
+text is changed in the editor, visitors in the other languages read the new English text until
+the entry in `site/translations.js` has the new English wording and its translations.
+
+The translations were written by Claude, and the footer says so in each language.
+
 ## Mailing features, as in MailChimp
 
 Audience with statuses (subscribed, pending, unsubscribed, cleaned, contact), tags,
