@@ -66,7 +66,7 @@ for (const [size, options] of [
     check(`${at} language set`, seen.lang === lang && seen.text.includes(heading[lang]), seen.lang);
     check(`${at} no sideways scrolling`, seen.sideways <= 1, `${seen.sideways}px`);
     check(`${at} header fits`, seen.headerOver === 0, `${seen.headerOver} parts outside`);
-    if (size === 'wide') say(`      menu lines ${seen.menuLines}, title ${seen.title}`);
+    if (size === 'wide') check(`${at} menu on one line`, seen.menuLines === 1, `${seen.menuLines} lines`);
     let gaps = await missing();
     check(`${at} every page text translated`, gaps.length === 0, JSON.stringify(gaps));
     await page.screenshot({ path: `${out}/${size}-${lang}-top.png` });

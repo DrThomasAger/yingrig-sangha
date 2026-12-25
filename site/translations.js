@@ -21,13 +21,13 @@ window.YINGRIG_TRANSLATIONS = [
     sv: "Arkivwebbplats för Lama Bar-ché Dorje (Yingrig) och Yingrig Sangha. Autentisk tibetansk buddhistisk tradition, Ling Gesars krigarskap och icke-monastisk ngakpa-praktik." },
 
   // ---------- Menu and buttons ----------
-  { en: "Overview", nl: "Overzicht", fi: "Yleiskatsaus", de: "Überblick", sv: "Översikt" },
-  { en: "Vision & Mission", nl: "Visie & missie", fi: "Visio ja tehtävä", de: "Vision & Auftrag", sv: "Vision och uppdrag" },
-  { en: "Teachers & Lineage", nl: "Leraren & lijn", fi: "Opettajat ja linja", de: "Lehrende & Linie", sv: "Lärare och linje" },
-  { en: "Recordings & Articles", nl: "Opnames & artikelen", fi: "Tallenteet ja artikkelit", de: "Aufnahmen & Artikel", sv: "Inspelningar och artiklar" },
+  { en: "Overview", nl: "Overzicht", fi: "Esittely", de: "Überblick", sv: "Översikt" },
+  { en: "Vision & Mission", nl: "Visie & missie", fi: "Visio ja tehtävä", de: "Vision & Auftrag", sv: "Vision & uppdrag" },
+  { en: "Teachers & Lineage", nl: "Leraren & lijn", fi: "Opettajat ja linja", de: "Lehrende & Linie", sv: "Lärare & linje" },
+  { en: "Recordings & Articles", nl: "Opnames & artikelen", fi: "Tallenteet ja artikkelit", de: "Aufnahmen & Artikel", sv: "Inspelningar & artiklar" },
   { en: "Archival Gallery", nl: "Archiefgalerij", fi: "Arkistogalleria", de: "Archivgalerie", sv: "Arkivgalleri" },
   { en: "Witness Quotes", nl: "Getuigenissen", fi: "Lausunnot", de: "Zeugnisse", sv: "Vittnesmål" },
-  { en: "Events & Retreats", nl: "Bijeenkomsten & retraites", fi: "Tapahtumat ja retriitit", de: "Veranstaltungen & Retreats", sv: "Evenemang och retreater" },
+  { en: "Events & Retreats", nl: "Bijeenkomsten & retraites", fi: "Tapahtumat ja retriitit", de: "Veranstaltungen & Retreats", sv: "Evenemang & retreater" },
   { en: "Sangha Directory", nl: "Sangha-overzicht", fi: "Sangha-hakemisto", de: "Sangha-Verzeichnis", sv: "Sanghaförteckning" },
   { en: "Mailing List", nl: "Mailinglijst", fi: "Postituslista", de: "Mailingliste", sv: "E-postlista" },
   { en: "Join Mailing List", nl: "Naar de mailinglijst", fi: "Liity postituslistalle", de: "Zur Mailingliste", sv: "Gå med i e-postlistan" },
