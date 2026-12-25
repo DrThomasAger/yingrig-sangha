@@ -49,7 +49,7 @@ for (const [size, options] of [
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    page.on('console', m => { if (m.type() === 'error' && !/youtube|doubleclick|googleads/i.test(m.text() + m.location().url)) errors.push(m.text() + ' ' + m.location().url); });
+    page.on('console', m => { if (m.type() === 'error' && !/youtube|doubleclick|googleads|github\.io\/favicon\.ico/i.test(m.text() + m.location().url)) errors.push(m.text() + ' ' + m.location().url); });
     const missing = () => page.evaluate(() => window.YingrigLanguages.untranslated());
     const at = `${size} ${lang}`;
 
