@@ -1,14 +1,13 @@
-// Namecheap cPanel Node.js (Phusion Passenger) entrypoint for yingrig.com.
 'use strict';
+// CommonJS startup file for Namecheap cPanel "Setup Node.js App" (Phusion Passenger / LiteSpeed).
+// Passenger intercepts http.Server.listen() when started from a CommonJS entry point.
 
-import('./../universal/server.mjs').then(({ createYingrigServer }) => {
-  const port = Number(process.env.PORT || 3000);
-  const app = createYingrigServer();
-  app.startCron();
-  app.server.listen(port, () => {
-    console.log(`[yingrig.com] Passenger server active on port ${port}`);
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+
+import(pathToFileURL(path.join(__dirname, 'server.mjs')).href)
+  .then((mod) => mod.startServer())
+  .catch((err) => {
+    console.error('Failed to start Yingrig Sangha server:', err);
+    process.exit(1);
   });
-}).catch((err) => {
-  console.error('[yingrig.com] Failed to boot Passenger server:', err);
-  process.exit(1);
-});

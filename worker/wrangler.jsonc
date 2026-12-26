@@ -22,6 +22,7 @@
   "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
     "ADMIN_EMAIL": "admin@yingrig.com",
+    "ADMIN_EMAILS": "drthomasager@yingrig.com,contact@yingrig.com,admin@yingrig.com",
     "PUBLIC_URL": "https://yingrig.com",
     "SITE_ORIGIN": "https://yingrig.com,https://www.yingrig.com,https://drthomasager.github.io"
   }

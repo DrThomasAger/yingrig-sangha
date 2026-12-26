@@ -13,11 +13,18 @@ export function userOut(row) {
 async function ensureFirstAdmin(env) {
   const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
   if (row.n > 0) return;
-  const email = normEmail(env.ADMIN_EMAIL || '');
-  if (!email || !env.ADMIN_PASSWORD) return;
-  await env.DB.prepare('INSERT OR IGNORE INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(email, 'Admin', 'Admin', await hashPassword(String(env.ADMIN_PASSWORD)), nowIso())
-    .run();
+  if (!env.ADMIN_PASSWORD) return;
+  const rawList = String(env.ADMIN_EMAILS || env.ADMIN_EMAIL || '').split(',').map((s) => normEmail(s)).filter(Boolean);
+  const emails = [...new Set(rawList)];
+  if (!emails.length) return;
+  const hash = await hashPassword(String(env.ADMIN_PASSWORD));
+  const now = nowIso();
+  for (const email of emails) {
+    const label = email.startsWith('drthomasager@') ? 'Dr. Thomas Ager' : email.startsWith('contact@') ? 'Yingrig Contact Admin' : 'Admin';
+    await env.DB.prepare('INSERT OR IGNORE INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(email, label, 'Admin', hash, now)
+      .run();
+  }
 }
 
 // Reads the bearer token and answers the signed in user, or null.
@@ -51,11 +58,13 @@ async function checkLoginLimit(request, env, email) {
   const ip = request.headers.get('cf-connecting-ip')
     || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
     || 'local';
+  const emailMax = parseInt(env.LOGIN_EMAIL_HOURLY_LIMIT || '10', 10) || 10;
+  const ipMax = parseInt(env.LOGIN_IP_HOURLY_LIMIT || env.LOGIN_HOURLY_LIMIT || '25', 10) || 25;
   const ipRow = await env.DB.prepare('SELECT count FROM rate_limits WHERE key = ? AND win = ?').bind('login-ip:' + ip, win).first();
-  if (ipRow && ipRow.count >= 25) throw new HttpError(429, 'Too many failed sign-in attempts from this network address, please wait an hour');
+  if (ipRow && ipRow.count >= ipMax) throw new HttpError(429, 'Too many failed sign-in attempts from this network address, please wait an hour');
   if (email) {
     const emRow = await env.DB.prepare('SELECT count FROM rate_limits WHERE key = ? AND win = ?').bind('login-email:' + email, win).first();
-    if (emRow && emRow.count >= 10) throw new HttpError(429, 'Too many failed sign-in attempts for this account, please wait an hour');
+    if (emRow && emRow.count >= emailMax) throw new HttpError(429, 'Too many failed sign-in attempts for this account, please wait an hour');
   }
   return { win, ip };
 }

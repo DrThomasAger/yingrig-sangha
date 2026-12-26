@@ -1,0 +1,25 @@
+# Permanent 10-Year Security & HTTPS Hardening for yingrig.com on Namecheap LiteSpeed/cPanel
+RewriteEngine On
+
+# 1. Force HTTPS + Canonical apex domain (https://yingrig.com)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.yingrig\.com$ [NC]
+RewriteRule ^(.*)$ https://yingrig.com/$1 [L,R=301]
+
+# 2. Block direct web access to dotfiles, databases, backups, env files, and source dirs
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+<FilesMatch "\.(env|sqlite|sqlite-wal|sqlite-shm|sql|bak|log|sh|cjs|mjs|jsonc)$">
+  Require all denied
+</FilesMatch>
+
+# 3. Permanent HTTP Security Headers (HSTS preload, nosniff, SAMEORIGIN, Referrer, Permissions)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always unset X-Powered-By
+</IfModule>
+
+Options -Indexes

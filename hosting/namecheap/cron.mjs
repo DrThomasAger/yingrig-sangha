@@ -1,14 +1,14 @@
-// Namecheap cPanel Cron helper: runs scheduled email campaigns + verified SQLite hot backup.
-// Schedule in cPanel Cron Jobs every 5 minutes: node ~/yingrig-sangha/hosting/namecheap/cron.mjs
-import { createYingrigServer } from '../universal/server.mjs';
+// One-shot scheduled campaign runner for Namecheap cPanel Cron Jobs (every 5 minutes).
+// Example cPanel cron command:
+//   */5 * * * * /home/<user>/nodevenv/yingrig-app/22/bin/node /home/<user>/yingrig-app/hosting/namecheap/cron.mjs
 
-const app = createYingrigServer();
+import worker from '../../worker/src/index.js';
+import { buildEnv } from './server.mjs';
+
+const env = await buildEnv();
 try {
-  await app.runScheduled();
-  if (process.argv.includes('--backup')) {
-    const res = app.runLocalBackup('cron');
-    console.log('BACKUP_OK', JSON.stringify(res));
-  }
+  const ctx = { waitUntil: (p) => Promise.resolve(p), passThroughOnException() {} };
+  await worker.scheduled({ cron: '*/5 * * * *' }, env, ctx);
 } finally {
-  await app.close();
+  env.DB.close();
 }
