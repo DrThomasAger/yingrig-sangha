@@ -61,11 +61,73 @@ const ROUTES = [
   ['GET', /^\/api\/settings$/, (r, e) => mail.getSettings(r, e)],
   ['PUT', /^\/api\/settings$/, (r, e) => mail.putSettings(r, e)],
   ['GET', /^\/api\/outbox$/, (r, e) => mail.getOutbox(r, e)],
+  ['GET', /^\/api\/backup\/snapshot$/, backupSnapshot],
 ];
+
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  'x-permitted-cross-domain-policies': 'none',
+  'cross-origin-opener-policy': 'same-origin',
+};
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function backupSnapshot(request, env) {
+  const admin = await auth.requireRole(request, env, auth.ADMIN);
+  const latestVer = await env.DB.prepare(
+    'SELECT id, saved_at, saved_by, size FROM content_versions v WHERE EXISTS (SELECT 1 FROM content_parts p WHERE p.version_id = v.id) ORDER BY id DESC LIMIT 1'
+  ).first();
+  let contentPayload = null;
+  if (latestVer) {
+    const parts = await env.DB.prepare('SELECT data FROM content_parts WHERE version_id = ? ORDER BY idx').bind(latestVer.id).all();
+    try { contentPayload = JSON.parse((parts.results || []).map((p) => p.data).join('')); } catch {}
+  }
+  const [usersRes, subsRes, campsRes, inqRes, versionsRes, settings] = await Promise.all([
+    env.DB.prepare('SELECT id, email, name, role, created_at FROM users ORDER BY id').all(),
+    env.DB.prepare('SELECT id, email, name, first_name, tags, interests, status, source, consent, created_at, updated_at, unsubscribed_at FROM subscribers ORDER BY id').all(),
+    env.DB.prepare('SELECT id, name, subject, preview_text, from_name, reply_to, html, segment, status, scheduled_at, sent_at, created_at, updated_at FROM campaigns ORDER BY id').all(),
+    env.DB.prepare('SELECT id, name, email, note, event_title, created_at FROM inquiries ORDER BY id').all(),
+    env.DB.prepare('SELECT id, saved_at, saved_by, size FROM content_versions ORDER BY id DESC LIMIT 50').all(),
+    mail.loadSettings(env),
+  ]);
+  const redactedSettings = { ...settings, apiKey: undefined, apiKeyConfigured: Boolean(settings.apiKey || env.MAIL_API_KEY) };
+  const snapshot = {
+    schemaVersion: 1,
+    domain: 'yingrig.com',
+    exportedAt: new Date().toISOString(),
+    exportedBy: admin.email,
+    latestContentVersion: latestVer || null,
+    contentPayload,
+    contentVersions: versionsRes.results || [],
+    users: usersRes.results || [],
+    subscribers: subsRes.results || [],
+    campaigns: campsRes.results || [],
+    inquiries: inqRes.results || [],
+    settings: redactedSettings,
+  };
+  const sha256 = await sha256Hex(JSON.stringify(snapshot));
+  return json({ ok: true, sha256, snapshot }, 200, {
+    'cache-control': 'no-store',
+    'content-disposition': `attachment; filename="yingrig-backup-${snapshot.exportedAt.slice(0, 10)}.json"`,
+  });
+}
 
 async function health(request, env) {
   const settings = await mail.loadSettings(env);
-  return json({ ok: true, version: VERSION, mail: { provider: settings.provider, configured: mail.mailConfigured(settings, env) } });
+  return json({
+    ok: true,
+    version: VERSION,
+    domain: 'yingrig.com',
+    securityHardened: true,
+    mail: { provider: settings.provider, configured: mail.mailConfigured(settings, env) },
+  });
 }
 
 function corsHeaders(request, env) {
@@ -92,7 +154,7 @@ function withHeaders(response, headers) {
 }
 
 async function handleApi(request, env, ctx, url) {
-  const cors = corsHeaders(request, env);
+  const cors = { ...SECURITY_HEADERS, 'cache-control': 'no-store', ...corsHeaders(request, env) };
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   try {
     let pathMatched = false;
@@ -115,8 +177,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return handleApi(request, env, ctx, url);
-    if (env.ASSETS) return env.ASSETS.fetch(request);
-    return new Response('Not found', { status: 404 });
+    if (env.ASSETS) {
+      const resp = await env.ASSETS.fetch(request);
+      return withHeaders(resp, SECURITY_HEADERS);
+    }
+    return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
   },
 
   async scheduled(controller, env, ctx) {

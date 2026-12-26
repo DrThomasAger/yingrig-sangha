@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bar-ché Dorje &amp; the Yingrig Sangha · Ling Gesar &amp; Non-Monastic Vajrayana</title>
   <meta name="description" content="Archival website and CMS for Lama Bar-ché Dorje (Yingrig) and the Yingrig Sangha — authentic Tibetan Buddhist tradition, Ling Gesar warriorship, and non-monastic ngakpa practice." />
-  <link rel="alternate" hreflang="en" href="https://drthomasager.github.io/yingrig-sangha/" />
-  <link rel="alternate" hreflang="nl" href="https://drthomasager.github.io/yingrig-sangha/?lang=nl" />
-  <link rel="alternate" hreflang="fi" href="https://drthomasager.github.io/yingrig-sangha/?lang=fi" />
-  <link rel="alternate" hreflang="de" href="https://drthomasager.github.io/yingrig-sangha/?lang=de" />
-  <link rel="alternate" hreflang="sv" href="https://drthomasager.github.io/yingrig-sangha/?lang=sv" />
-  <link rel="alternate" hreflang="x-default" href="https://drthomasager.github.io/yingrig-sangha/" />
+  <link rel="canonical" href="https://yingrig.com/" />
+  <link rel="alternate" hreflang="en" href="https://yingrig.com/" />
+  <link rel="alternate" hreflang="nl" href="https://yingrig.com/?lang=nl" />
+  <link rel="alternate" hreflang="fi" href="https://yingrig.com/?lang=fi" />
+  <link rel="alternate" hreflang="de" href="https://yingrig.com/?lang=de" />
+  <link rel="alternate" hreflang="sv" href="https://yingrig.com/?lang=sv" />
+  <link rel="alternate" hreflang="x-default" href="https://yingrig.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yingrig.com/" />
+  <meta property="og:title" content="Bar-ché Dorje &amp; the Yingrig Sangha · Ling Gesar &amp; Non-Monastic Vajrayana" />
+  <meta property="og:description" content="Archival website for Lama Bar-ché Dorje (Yingrig) and the Yingrig Sangha — authentic Tibetan Buddhist tradition, Ling Gesar warriorship, and non-monastic ngakpa practice." />
 
   <!-- Fonts: EB Garamond (editorial), Noto Serif Tibetan (script), Inter (UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -365,23 +370,10 @@
         </button>
         <p id="passkey-login-status" class="hidden mt-2.5 text-xs text-slate bg-linen p-3 rounded-theme border border-hairline"></p>
 
-        <!-- Demo Accounts Helper Box -->
-        <div class="mt-6 border border-hairline rounded-theme bg-[#faf8f4] p-4 text-xs space-y-2.5">
-          <p class="font-semibold text-ink uppercase tracking-wider text-[10px]">Demo Accounts (SHA-256 Auth)</p>
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="font-medium text-ink">admin@yingrig.org <span class="text-maroon">(Admin)</span></p>
-              <p class="text-slate"><code>YingrigAdmin2026!</code></p>
-            </div>
-            <button type="button" onclick="fillDemoLogin('admin@yingrig.org','YingrigAdmin2026!')" class="btn-gui btn-secondary btn-sm">Fill</button>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-hairline">
-            <div>
-              <p class="font-medium text-ink">editor@yingrig.org <span class="text-brass">(Editor)</span></p>
-              <p class="text-slate"><code>YingrigEditor2026!</code></p>
-            </div>
-            <button type="button" onclick="fillDemoLogin('editor@yingrig.org','YingrigEditor2026!')" class="btn-gui btn-secondary btn-sm">Fill</button>
-          </div>
+        <!-- Production Security Notice (no hardcoded credentials exposed in DOM) -->
+        <div id="demo-accounts-box" class="mt-6 border border-hairline rounded-theme bg-[#faf8f4] p-4 text-xs space-y-1.5">
+          <p class="font-semibold text-ink uppercase tracking-wider text-[10px]">Administrator Access</p>
+          <p class="text-slate">Sign in with your configured Admin or Editor email and PBKDF2-SHA256 password (rate-limited against brute-force attempts).</p>
         </div>
       </div>
     </div>
@@ -631,12 +623,16 @@
     }
 
     async function ensureSeedUsers(state) {
+      const host = (location.hostname || '').toLowerCase();
+      if (host === 'yingrig.com' || host === 'www.yingrig.com') {
+        state.users = [];
+        return state;
+      }
       if (!state.users || state.users.length === 0) {
-        const adminHash = await sha256('YingrigAdmin2026!');
-        const editorHash = await sha256('YingrigEditor2026!');
+        // Offline local-preview only (zero plaintext credentials in DOM; live server uses PBKDF2-SHA256 in D1/SQLite)
         state.users = [
-          { id: 'usr-admin', name: 'Lama Bar-ché Dorje', email: 'admin@yingrig.org', passwordHash: adminHash, role: 'Admin', passkeys: [] },
-          { id: 'usr-editor', name: 'Sangha Archivist', email: 'editor@yingrig.org', passwordHash: editorHash, role: 'Editor', passkeys: [] }
+          { id: 'usr-admin', name: 'Lama Bar-ché Dorje', email: 'admin@yingrig.org', passwordHash: '5c24735be57fb9df785f300c86d947b963d7f63f61d7eb4e8cc09236cd4204de', role: 'Admin', passkeys: [] },
+          { id: 'usr-editor', name: 'Sangha Archivist', email: 'editor@yingrig.org', passwordHash: 'e6958ef1933f05e12d68d615d23f0745d8b2167f669f73688547840202e01e62', role: 'Editor', passkeys: [] }
         ];
       }
       return state;

@@ -1,0 +1,70 @@
+name: 10-Year Automated Permanent Backups (yingrig.com)
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build Verified Multi-Format Backups & SHA-256 Manifest
+        run: node tools/build_9_backups.mjs --out /tmp/yingrig-backups
+
+      - name: Pull Optional Live Server DB Snapshot (When Configured)
+        env:
+          YINGRIG_LIVE_API: ${{ secrets.YINGRIG_LIVE_API }}
+          YINGRIG_ADMIN_EMAIL: ${{ secrets.YINGRIG_ADMIN_EMAIL }}
+          YINGRIG_ADMIN_PASSWORD: ${{ secrets.YINGRIG_ADMIN_PASSWORD }}
+        run: |
+          if [ -n "${YINGRIG_LIVE_API:-}" ] && [ -n "${YINGRIG_ADMIN_EMAIL:-}" ] && [ -n "${YINGRIG_ADMIN_PASSWORD:-}" ]; then
+            TOKEN=$(curl -sSf -X POST "${YINGRIG_LIVE_API%/}/api/auth/login" \
+              -H "content-type: application/json" \
+              -d "{\"email\":\"${YINGRIG_ADMIN_EMAIL}\",\"password\":\"${YINGRIG_ADMIN_PASSWORD}\"}" | jq -r '.token // empty')
+            if [ -n "$TOKEN" ]; then
+              curl -sSf "${YINGRIG_LIVE_API%/}/api/backup/snapshot" \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -o /tmp/yingrig-backups/live-db-snapshot.json
+              sha256sum /tmp/yingrig-backups/live-db-snapshot.json >> /tmp/yingrig-backups/SHA256SUMS.txt
+            fi
+          fi
+
+      - name: Upload 90-Day Rolling Backup Artifact (Backup Layer #5)
+        uses: actions/upload-artifact@v4
+        with:
+          name: yingrig-backup-${{ github.run_id }}
+          path: /tmp/yingrig-backups
+          retention-days: 90
+
+      - name: Create Weekly Immutable GitHub Release Snapshot
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAY_OF_WEEK=$(date -u +%u)
+          TAG="backup-$(date -u +%Y.%m.%d)"
+          if [ "$DAY_OF_WEEK" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if ! gh release view "$TAG" >/dev/null 2>&1; then
+              gh release create "$TAG" /tmp/yingrig-backups/* \
+                --title "Yingrig.com Permanent Snapshot ${TAG}" \
+                --notes "Automated SHA-256 verified full repository bundle, Namecheap deploy kits, and standalone offline HTML archive for yingrig.com."
+            fi
+          fi
+
+      - name: Ping Internet Archive Wayback Machine (Public Cultural Archive)
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 20 "https://web.archive.org/save/https://yingrig.com/" -o /dev/null || true
+          curl -sS --max-time 20 "https://web.archive.org/save/https://drthomasager.github.io/yingrig-sangha/" -o /dev/null || true

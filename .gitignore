@@ -3,3 +3,5 @@ node_modules/
 .dev.vars
 *.log
 worker/test/screens/
+.backup-dist/
+data/

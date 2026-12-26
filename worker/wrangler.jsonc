@@ -21,8 +21,14 @@
   ],
   "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
-    "ADMIN_EMAIL": "admin@yingrigsangha.org",
-    "SITE_ORIGIN": "*"
+    "ADMIN_EMAIL": "admin@yingrig.com",
+    "PUBLIC_URL": "https://yingrig.com",
+    "SITE_ORIGIN": "https://yingrig.com,https://www.yingrig.com,https://drthomasager.github.io"
   }
+  // Custom domain routes (activate once yingrig.com DNS is on Cloudflare):
+  // "routes": [
+  //   { "pattern": "yingrig.com", "custom_domain": true },
+  //   { "pattern": "www.yingrig.com", "custom_domain": true }
+  // ]
   // Secrets, set with wrangler secret put, never written here: ADMIN_PASSWORD, MAIL_API_KEY.
 }

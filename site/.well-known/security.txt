@@ -1,0 +1,6 @@
+Contact: mailto:security@yingrig.com
+Contact: https://github.com/DrThomasAger/yingrig-sangha/security
+Canonical: https://yingrig.com/.well-known/security.txt
+Expires: 2027-12-26T23:59:59.000Z
+Preferred-Languages: en, nl, fi, de, sv
+Policy: https://github.com/DrThomasAger/yingrig-sangha/blob/main/PERMANENCE-AND-SECURITY.md

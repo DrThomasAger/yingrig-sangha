@@ -1,0 +1,101 @@
+name: 24/7 Uptime, TLS & Security Watchdog (yingrig.com)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Primary Domain, Mirrors, TLS Certificate & Security Headers
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          FAIL=0
+          REPORT=""
+
+          check_url() {
+            local LABEL="$1"
+            local URL="$2"
+            local EXPECT="$3"
+            local STATUS BODY
+            STATUS=$(curl -sS -o /tmp/page.html -w "%{http_code}" --max-time 20 -L "$URL" || echo "000")
+            if [ "$STATUS" != "200" ]; then
+              REPORT="${REPORT}\n- FAIL ${LABEL} (${URL}): HTTP ${STATUS}"
+              FAIL=1
+              return
+            fi
+            if ! grep -qi "$EXPECT" /tmp/page.html; then
+              REPORT="${REPORT}\n- WARN ${LABEL} (${URL}): HTTP 200 but missing marker '${EXPECT}'"
+              if [ "$LABEL" != "Primary yingrig.com" ]; then FAIL=1; fi
+              return
+            fi
+            REPORT="${REPORT}\n- OK ${LABEL} (${URL}): HTTP 200 + verified content"
+          }
+
+          check_url "GitHub Pages Primary" "https://drthomasager.github.io/yingrig-sangha/" "Yingrig Sangha"
+          check_url "GitHub Pages Static Failover Mirror" "https://drthomasager.github.io/yingrig-com-static-mirror/" "Yingrig Sangha"
+          check_url "Primary yingrig.com" "https://yingrig.com/" "Yingrig"
+
+          # Verify TLS certificate expiry on yingrig.com (>14 days remaining)
+          NOT_AFTER=$(echo | openssl s_client -servername yingrig.com -connect yingrig.com:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+          if [ -n "$NOT_AFTER" ]; then
+            EXP_EPOCH=$(date -d "$NOT_AFTER" +%s)
+            NOW_EPOCH=$(date +%s)
+            DAYS_LEFT=$(( (EXP_EPOCH - NOW_EPOCH) / 86400 ))
+            REPORT="${REPORT}\n- TLS yingrig.com expires: ${NOT_AFTER} (${DAYS_LEFT} days remaining)"
+            if [ "$DAYS_LEFT" -lt 14 ]; then
+              REPORT="${REPORT}\n- FAIL TLS certificate on yingrig.com has fewer than 14 days remaining"
+              FAIL=1
+            fi
+          else
+            REPORT="${REPORT}\n- FAIL Could not read TLS certificate on yingrig.com:443"
+            FAIL=1
+          fi
+
+          echo -e "$REPORT"
+          echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+          {
+            echo "report<<EOF"
+            echo -e "$REPORT"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open Incident Issue On Mirror/TLS Failure
+        if: steps.check.outputs.fail == '1'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Uptime / TLS Alert: yingrig.com health check failed';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'uptime-alert',
+            });
+            const body = `Automated 24/7 watchdog detected an issue at ${new Date().toISOString()}:\n${process.env.REPORT}\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (issues.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issues[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['uptime-alert'],
+              });
+            }
+        env:
+          REPORT: ${{ steps.check.outputs.report }}

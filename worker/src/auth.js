@@ -46,12 +46,38 @@ async function adminCount(env) {
   return r.n;
 }
 
+async function checkLoginLimit(request, env, email) {
+  const win = new Date().toISOString().slice(0, 13);
+  const ip = request.headers.get('cf-connecting-ip')
+    || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
+    || 'local';
+  const ipRow = await env.DB.prepare('SELECT count FROM rate_limits WHERE key = ? AND win = ?').bind('login-ip:' + ip, win).first();
+  if (ipRow && ipRow.count >= 25) throw new HttpError(429, 'Too many failed sign-in attempts from this network address, please wait an hour');
+  if (email) {
+    const emRow = await env.DB.prepare('SELECT count FROM rate_limits WHERE key = ? AND win = ?').bind('login-email:' + email, win).first();
+    if (emRow && emRow.count >= 10) throw new HttpError(429, 'Too many failed sign-in attempts for this account, please wait an hour');
+  }
+  return { win, ip };
+}
+
+async function recordLoginFailure(env, win, ip, email) {
+  const stmts = [
+    env.DB.prepare('INSERT INTO rate_limits (key, win, count) VALUES (?, ?, 1) ON CONFLICT(key, win) DO UPDATE SET count = count + 1').bind('login-ip:' + ip, win),
+  ];
+  if (email) {
+    stmts.push(env.DB.prepare('INSERT INTO rate_limits (key, win, count) VALUES (?, ?, 1) ON CONFLICT(key, win) DO UPDATE SET count = count + 1').bind('login-email:' + email, win));
+  }
+  await env.DB.batch(stmts);
+}
+
 export async function login(request, env) {
   await ensureFirstAdmin(env);
   const body = await readJson(request);
   const email = normEmail(body.email || '');
+  const lim = await checkLoginLimit(request, env, email);
   const row = email ? await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
   if (!row || !(await verifyPassword(String(body.password || ''), row.password_hash))) {
+    await recordLoginFailure(env, lim.win, lim.ip, email);
     throw new HttpError(401, 'The email or password does not match');
   }
   const token = randomHex(32);
@@ -59,6 +85,7 @@ export async function login(request, env) {
   const expires = new Date(now.getTime() + SESSION_DAYS * 86400000);
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(now.toISOString()),
+    env.DB.prepare('DELETE FROM rate_limits WHERE key = ? AND win = ?').bind('login-email:' + email, lim.win),
     env.DB.prepare('INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
       .bind(token, row.id, now.toISOString(), expires.toISOString()),
   ]);
