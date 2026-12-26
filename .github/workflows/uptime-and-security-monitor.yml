@@ -42,7 +42,7 @@ jobs:
 
           check_url "GitHub Pages Primary" "https://drthomasager.github.io/yingrig-sangha/" "Yingrig Sangha"
           check_url "GitHub Pages Static Failover Mirror" "https://drthomasager.github.io/yingrig-com-static-mirror/" "Yingrig Sangha"
-          check_url "Primary yingrig.com" "https://yingrig.com/" "Yingrig"
+          check_url "Primary yingrig.com" "https://yingrig.com/" "Yingrig Sangha"
 
           # Verify TLS certificate expiry on yingrig.com (>14 days remaining)
           NOT_AFTER=$(echo | openssl s_client -servername yingrig.com -connect yingrig.com:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)

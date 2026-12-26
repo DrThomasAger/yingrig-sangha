@@ -14,6 +14,8 @@ USER node
 ENV NODE_ENV=production \
     PORT=8080 \
     HOST=0.0.0.0 \
+    ADMIN_EMAIL=admin@yingrig.com \
+    ADMIN_EMAILS=drthomasager@yingrig.com,contact@yingrig.com,admin@yingrig.com \
     PUBLIC_URL=https://yingrig.com \
     SITE_ORIGIN=https://yingrig.com,https://www.yingrig.com,https://drthomasager.github.io \
     YINGRIG_DATA_DIR=/app/data

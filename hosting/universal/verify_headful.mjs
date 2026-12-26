@@ -53,19 +53,36 @@ try {
     !desktop.hasDemoPwdInDom && desktop.overflowX <= 1 && desktop.textLen > 1000,
     desktop);
 
-  // Verify all 5 languages load cleanly
+  // Verify all 5 languages translate hero heading completely with 0 untranslated strings, single-line menu, and 0px overflow
+  const expectedHero = {
+    en: 'Ordinary Life as the Ground of Awakening',
+    nl: 'Het gewone leven als grond van ontwaken',
+    fi: 'Tavallinen elämä heräämisen perustana',
+    de: 'Das gewöhnliche Leben als Grund des Erwachens',
+    sv: 'Det vanliga livet som grund för uppvaknandet',
+  };
   const langResults = {};
   for (const lang of ['en', 'nl', 'fi', 'de', 'sv']) {
     await cdp.navigate(`${base}/?lang=${lang}`);
-    await cdp.waitFor(`Boolean(document.querySelector('h1') && (document.querySelector('h1').textContent || '').trim().length > 0)`, 10000);
-    langResults[lang] = await cdp.eval(`(() => ({
-      lang: document.documentElement.lang,
-      overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-      h1: (document.querySelector('h1')?.textContent || '').trim().slice(0, 40),
-    }))()`);
+    await cdp.waitFor(`document.documentElement.lang === ${JSON.stringify(lang)} && document.body.innerText.includes(${JSON.stringify(expectedHero[lang])})`, 10000);
+    langResults[lang] = await cdp.eval(`(() => {
+      const h = document.querySelector('#top > div');
+      const right = h ? h.getBoundingClientRect().right : window.innerWidth;
+      const headerOver = h ? Array.from(h.querySelectorAll('a,button,label')).filter(e => e.offsetWidth && e.getBoundingClientRect().right > right + 1).length : 0;
+      const menuLines = new Set(Array.from(document.querySelectorAll('#desktop-nav a')).map(a => Math.round(a.getBoundingClientRect().top))).size;
+      const untranslated = window.YingrigLanguages ? window.YingrigLanguages.untranslated() : [];
+      return {
+        lang: document.documentElement.lang,
+        overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+        headerOver,
+        menuLines,
+        untranslatedCount: untranslated.length,
+        heroMatched: document.body.innerText.includes(${JSON.stringify(expectedHero[lang])}),
+      };
+    })()`);
   }
-  check('All 5 languages (EN/NL/FI/DE/SV) render with 0px desktop horizontal overflow',
-    Object.values(langResults).every((r) => r.overflowX <= 1 && r.h1.length > 0),
+  check('All 5 languages (EN/NL/FI/DE/SV) translate hero text with 0 untranslated strings, 1-line menu, 0 header overflow, and 0px sideways overflow',
+    Object.values(langResults).every((r) => r.heroMatched && r.untranslatedCount === 0 && r.headerOver === 0 && r.menuLines === 1 && r.overflowX <= 1),
     langResults);
 
   // Mobile 390x844

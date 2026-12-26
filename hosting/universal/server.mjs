@@ -97,6 +97,7 @@ export function createYingrigServer(opts = {}) {
     DB: db,
     ASSETS: assets,
     ADMIN_EMAIL: opts.adminEmail || process.env.ADMIN_EMAIL || 'admin@yingrig.com',
+    ADMIN_EMAILS: opts.adminEmails || process.env.ADMIN_EMAILS || (opts.adminEmail ? opts.adminEmail : 'drthomasager@yingrig.com,contact@yingrig.com,admin@yingrig.com'),
     ADMIN_PASSWORD: opts.adminPassword || process.env.ADMIN_PASSWORD || '',
     MAIL_API_KEY: opts.mailApiKey || process.env.MAIL_API_KEY || '',
     PUBLIC_URL: opts.publicUrl || process.env.PUBLIC_URL || 'https://yingrig.com',

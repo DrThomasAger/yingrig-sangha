@@ -51,9 +51,10 @@ const home = await checkUrl(`${BASE}/`, 'Yingrig Sangha');
 const health = await checkUrl(`${BASE}/api/health`, '"ok":true');
 const langs = {};
 for (const l of ['nl', 'fi', 'de', 'sv']) {
-  langs[l] = await checkUrl(`${BASE}/?lang=${l}`);
+  langs[l] = await checkUrl(`${BASE}/?lang=${l}`, 'Yingrig Sangha');
 }
 const mirror = await checkUrl('https://drthomasager.github.io/yingrig-sangha/', 'Yingrig Sangha');
+const staticFailoverMirror = await checkUrl('https://drthomasager.github.io/yingrig-com-static-mirror/', 'Yingrig Sangha');
 
 const report = {
   checkedAt: new Date().toISOString(),
@@ -63,7 +64,8 @@ const report = {
   health,
   languages: langs,
   githubPagesMirror: mirror,
-  allPrimaryOk: Boolean(ssl.ok && home.ok && health.ok),
+  staticFailoverMirror,
+  allPrimaryOk: Boolean(ssl.ok && home.ok && health.ok && Object.values(langs).every((x) => x.ok)),
 };
 
 console.log(JSON.stringify(report, null, 2));

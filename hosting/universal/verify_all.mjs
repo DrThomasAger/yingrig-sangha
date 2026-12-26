@@ -153,6 +153,34 @@ try {
   const bkHash = crypto.createHash('sha256').update(fs.readFileSync(bk.dest)).digest('hex');
   check('SQLite WAL hot backup (VACUUM INTO) creates valid verified standalone database copy',
     fs.existsSync(bk.dest) && fs.statSync(bk.dest).size > 4096 && bk.sha256 === bkHash);
+
+  // 10. 3-Admin default seeding parity + Namecheap adapter dotfile/traversal 403 protection
+  const { startServer } = await import('../namecheap/server.mjs');
+  const ncTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'yingrig-nc-sec-'));
+  const nc = await startServer({
+    port: 0,
+    host: '127.0.0.1',
+    dbPath: path.join(ncTmp, 'sec.sqlite'),
+    ADMIN_PASSWORD: 'StrongYingrigPassword2026!',
+  });
+  try {
+    const ncBase = `http://127.0.0.1:${nc.server.address().port}`;
+    const [ncHt, ncTrav, ncSec, ncLogin1, ncLogin2, ncLogin3] = await Promise.all([
+      req(ncBase, 'GET', '/.htaccess'),
+      req(ncBase, 'GET', '/..%2Fworker/wrangler.jsonc'),
+      req(ncBase, 'GET', '/.well-known/security.txt'),
+      req(ncBase, 'POST', '/api/auth/login', { body: { email: 'drthomasager@yingrig.com', password: 'StrongYingrigPassword2026!' }, headers: { 'cf-connecting-ip': '198.51.100.31' } }),
+      req(ncBase, 'POST', '/api/auth/login', { body: { email: 'contact@yingrig.com', password: 'StrongYingrigPassword2026!' }, headers: { 'cf-connecting-ip': '198.51.100.32' } }),
+      req(ncBase, 'POST', '/api/auth/login', { body: { email: 'admin@yingrig.com', password: 'StrongYingrigPassword2026!' }, headers: { 'cf-connecting-ip': '198.51.100.33' } }),
+    ]);
+    check('Namecheap adapter blocks /.htaccess and traversal with 403, serves security.txt 200, and authenticates all 3 default Admins',
+      ncHt.status === 403 && ncTrav.status === 403 && ncSec.status === 200 &&
+      ncLogin1.status === 200 && ncLogin2.status === 200 && ncLogin3.status === 200,
+      { ht: ncHt.status, trav: ncTrav.status, sec: ncSec.status, admins: [ncLogin1.status, ncLogin2.status, ncLogin3.status] });
+  } finally {
+    nc.server.close();
+    fs.rmSync(ncTmp, { recursive: true, force: true });
+  }
 } finally {
   await app.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });

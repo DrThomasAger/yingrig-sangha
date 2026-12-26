@@ -37,7 +37,9 @@ async function hit(env, key) {
 }
 
 async function limitPublic(request, env, email) {
-  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  const ip = request.headers.get('cf-connecting-ip')
+    || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
+    || 'local';
   if ((await hit(env, 'email:' + email)) > 10) throw new HttpError(429, 'Too many requests for this email address, please try again in an hour');
   const ipLimit = parseInt(env.IP_HOURLY_LIMIT || '60', 10) || 60;
   if ((await hit(env, 'ip:' + ip)) > ipLimit) throw new HttpError(429, 'Too many requests from this network address, please try again in an hour');

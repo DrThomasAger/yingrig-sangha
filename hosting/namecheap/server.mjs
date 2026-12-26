@@ -51,7 +51,7 @@ export function loadDotEnv(envFilePath) {
 }
 
 function createStaticAssets(siteDir) {
-  const root = path.resolve(siteDir);
+  const root = fs.realpathSync(path.resolve(siteDir));
   return {
     async fetch(request) {
       const url = new URL(request.url);
@@ -60,6 +60,12 @@ function createStaticAssets(siteDir) {
         rel = decodeURIComponent(url.pathname);
       } catch {
         return new Response('Bad request', { status: 400 });
+      }
+      if (rel.includes('\0') || /(^|\/)\.\.(\/|$)/.test(rel)) {
+        return new Response('Forbidden', { status: 403 });
+      }
+      if (/\/\.[^/]+/.test(rel) && !rel.startsWith('/.well-known/')) {
+        return new Response('Forbidden', { status: 403 });
       }
       if (rel.endsWith('/')) rel += 'index.html';
       const candidate = path.resolve(root, '.' + rel);
@@ -79,10 +85,20 @@ function createStaticAssets(siteDir) {
         }
       }
 
-      const ext = path.extname(target).toLowerCase();
+      let realTarget;
+      try {
+        realTarget = fs.realpathSync(target);
+      } catch {
+        return new Response('Not found', { status: 404 });
+      }
+      if (realTarget !== root && !realTarget.startsWith(root + path.sep)) {
+        return new Response('Forbidden', { status: 403 });
+      }
+
+      const ext = path.extname(realTarget).toLowerCase();
       const mime = MIME_TYPES[ext] || 'application/octet-stream';
-      const data = fs.readFileSync(target);
-      const noStore = isFallback || ext === '.html' || path.basename(target) === 'config.js' || path.basename(target) === 'site.json';
+      const data = fs.readFileSync(realTarget);
+      const noStore = isFallback || ext === '.html' || path.basename(realTarget) === 'config.js' || path.basename(realTarget) === 'site.json';
       const headers = {
         'content-type': mime,
         'cache-control': noStore ? 'no-cache, must-revalidate' : 'public, max-age=3600',
@@ -109,7 +125,7 @@ export async function buildEnv(overrides = {}) {
     ADMIN_EMAILS: overrides.ADMIN_EMAILS ?? process.env.ADMIN_EMAILS ?? 'drthomasager@yingrig.com,contact@yingrig.com,admin@yingrig.com',
     ADMIN_PASSWORD: overrides.ADMIN_PASSWORD ?? process.env.ADMIN_PASSWORD ?? '',
     MAIL_API_KEY: overrides.MAIL_API_KEY ?? process.env.MAIL_API_KEY ?? '',
-    SITE_ORIGIN: overrides.SITE_ORIGIN ?? process.env.SITE_ORIGIN ?? 'https://yingrig.com,https://www.yingrig.com',
+    SITE_ORIGIN: overrides.SITE_ORIGIN ?? process.env.SITE_ORIGIN ?? 'https://yingrig.com,https://www.yingrig.com,https://drthomasager.github.io',
     PUBLIC_URL: overrides.PUBLIC_URL ?? process.env.PUBLIC_URL ?? 'https://yingrig.com',
     SEND_BATCH: overrides.SEND_BATCH ?? process.env.SEND_BATCH ?? '',
     IP_HOURLY_LIMIT: overrides.IP_HOURLY_LIMIT ?? process.env.IP_HOURLY_LIMIT ?? '60',
@@ -120,20 +136,38 @@ export async function buildEnv(overrides = {}) {
 }
 
 const SECURITY_HEADERS = Object.freeze({
-  'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
+  'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',
   'x-content-type-options': 'nosniff',
-  'x-frame-options': 'SAMEORIGIN',
+  'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://yingrig.com https://www.yingrig.com;",
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  'x-permitted-cross-domain-policies': 'none',
+  'cross-origin-opener-policy': 'same-origin',
+  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://yingrig.com https://www.yingrig.com https://drthomasager.github.io;",
 });
+
+const MAX_BODY_BYTES = 25 * 1024 * 1024;
 
 function readNodeBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on('data', (c) => chunks.push(c));
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
+    let total = 0;
+    let rejected = false;
+    req.on('data', (c) => {
+      if (rejected) return;
+      total += c.length;
+      if (total > MAX_BODY_BYTES) {
+        rejected = true;
+        const err = new Error('Payload too large');
+        err.statusCode = 413;
+        reject(err);
+        req.resume();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on('end', () => { if (!rejected) resolve(Buffer.concat(chunks)); });
+    req.on('error', (err) => { if (!rejected) reject(err); });
   });
 }
 
@@ -172,7 +206,20 @@ export async function createAppServer(overrides = {}) {
 
       const method = (req.method || 'GET').toUpperCase();
       const hasBody = method !== 'GET' && method !== 'HEAD';
-      const body = hasBody ? await readNodeBody(req) : undefined;
+      let body;
+      if (hasBody) {
+        try {
+          body = await readNodeBody(req);
+        } catch (err) {
+          if (err && err.statusCode === 413) {
+            res.statusCode = 413;
+            res.setHeader('content-type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ ok: false, error: 'Payload too large' }));
+            return;
+          }
+          throw err;
+        }
+      }
       const webReq = new Request(urlStr, { method, headers, body: hasBody && body.length ? body : undefined });
       const parsedUrl = new URL(urlStr);
 
