@@ -13,11 +13,18 @@ export function userOut(row) {
 async function ensureFirstAdmin(env) {
   const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
   if (row.n > 0) return;
-  const email = normEmail(env.ADMIN_EMAIL || '');
-  if (!email || !env.ADMIN_PASSWORD) return;
-  await env.DB.prepare('INSERT OR IGNORE INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(email, 'Admin', 'Admin', await hashPassword(String(env.ADMIN_PASSWORD)), nowIso())
-    .run();
+  if (!env.ADMIN_PASSWORD) return;
+  const rawList = String(env.ADMIN_EMAILS || env.ADMIN_EMAIL || '').split(',').map((s) => normEmail(s)).filter(Boolean);
+  const emails = [...new Set(rawList)];
+  if (!emails.length) return;
+  const hash = await hashPassword(String(env.ADMIN_PASSWORD));
+  const now = nowIso();
+  for (const email of emails) {
+    const label = email.startsWith('drthomasager@') ? 'Dr. Thomas Ager' : email.startsWith('contact@') ? 'Yingrig Contact Admin' : 'Admin';
+    await env.DB.prepare('INSERT OR IGNORE INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(email, label, 'Admin', hash, now)
+      .run();
+  }
 }
 
 // Reads the bearer token and answers the signed in user, or null.
@@ -46,10 +53,27 @@ async function adminCount(env) {
   return r.n;
 }
 
+async function checkLoginRateLimit(request, env, email) {
+  const win = new Date().toISOString().slice(0, 13);
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  const maxAttempts = parseInt(env.LOGIN_HOURLY_LIMIT || '30', 10) || 30;
+  const rIp = await env.DB.prepare(
+    'INSERT INTO rate_limits (key, win, count) VALUES (?, ?, 1) ON CONFLICT(key, win) DO UPDATE SET count = count + 1 RETURNING count'
+  ).bind('login-ip:' + ip, win).first();
+  if (rIp && rIp.count > maxAttempts) throw new HttpError(429, 'Too many sign-in attempts, please wait and try again');
+  if (email) {
+    const rEm = await env.DB.prepare(
+      'INSERT INTO rate_limits (key, win, count) VALUES (?, ?, 1) ON CONFLICT(key, win) DO UPDATE SET count = count + 1 RETURNING count'
+    ).bind('login-em:' + email, win).first();
+    if (rEm && rEm.count > maxAttempts) throw new HttpError(429, 'Too many sign-in attempts for this account, please wait and try again');
+  }
+}
+
 export async function login(request, env) {
   await ensureFirstAdmin(env);
   const body = await readJson(request);
   const email = normEmail(body.email || '');
+  await checkLoginRateLimit(request, env, email);
   const row = email ? await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
   if (!row || !(await verifyPassword(String(body.password || ''), row.password_hash))) {
     throw new HttpError(401, 'The email or password does not match');

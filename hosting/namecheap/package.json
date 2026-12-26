@@ -1,0 +1,15 @@
+{
+  "name": "yingrig-sangha-namecheap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "app.cjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "cron": "node cron.mjs",
+    "test": "node verify_api.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
