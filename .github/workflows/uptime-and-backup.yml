@@ -1,8 +1,8 @@
-name: Yingrig.com 24/7 Uptime Watchdog & Daily Redundant Backup
+name: Yingrig.com Daily Restore-Drill & Redundant Backup
 
 on:
   schedule:
-    - cron: '*/30 * * * *'   # Every 30 minutes, 24/7 (10-year continuous monitoring)
+    - cron: '5 3 * * *'   # Daily 03:05 UTC (24/7 30-min probing runs in uptime-and-security-monitor.yml)
   workflow_dispatch:
 
 permissions:
@@ -17,18 +17,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run 24/7 Uptime, SSL & Security Watchdog
+      - name: Run Uptime, SSL & Security Watchdog Snapshot
         id: watch
         run: |
           node ops/uptime-watchdog.mjs | tee /tmp/uptime.json
           node -e "
             const r = JSON.parse(require('fs').readFileSync('/tmp/uptime.json','utf8'));
-            console.log('Primary live:', r.allPrimaryOk, '| SSL days left:', r.ssl.daysLeft, '| Mirror:', r.githubPagesMirror.ok);
+            console.log('Primary live:', r.allPrimaryOk, '| SSL days left:', r.ssl.daysLeft, '| Primary mirror:', r.githubPagesMirror.ok, '| Static failover:', r.staticFailoverMirror?.ok);
           "
 
   daily-backup:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '*/30 * * * *'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,14 +35,8 @@ jobs:
           node-version: '22'
       - name: Run 9-Backup Snapshot & Restore Verification Drill
         run: |
-          HOUR=$(date -u +%H)
-          MIN=$(date -u +%M)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$HOUR" = "03" ] && [ "$MIN" -lt 30 ]; }; then
-            node ops/nine-backups.mjs
-            ls -lh .backups-out/
-          else
-            echo "Skipping daily archive outside 03:00 UTC window."
-          fi
+          node ops/nine-backups.mjs
+          ls -lh .backups-out/
       - name: Upload GitHub Actions Backup Artifact (90-day retention)
         if: always()
         uses: actions/upload-artifact@v4

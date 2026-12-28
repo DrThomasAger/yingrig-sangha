@@ -4,13 +4,21 @@
 // this folder, so changes are seen before they are published and nothing is served to anyone.
 // With the word published, it opens the site as visitors get it.
 import { createRequire } from 'node:module';
-const { chromium } = createRequire('C:/Users/hanjo/AppData/Roaming/npm/node_modules/')('playwright');
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+async function loadChromium() {
+  try { return (await import('playwright')).chromium; } catch {}
+  const custom = process.env.PLAYWRIGHT_PATH || (process.platform === 'win32' ? 'C:/Users/hanjo/AppData/Roaming/npm/node_modules/' : '');
+  if (custom) return createRequire(custom)('playwright').chromium;
+  throw new Error('Playwright not found. Install playwright or set PLAYWRIGHT_PATH (or run hosting/universal/verify_headful.mjs).');
+}
+const chromium = await loadChromium();
+
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../site');
-const out = process.argv[2] || 'D:/Temp/yingrig-languages';
+const out = process.argv[2] || path.join(os.tmpdir(), 'yingrig-languages');
 const published = process.argv[3] === 'published';
 const base = 'https://drthomasager.github.io/yingrig-sangha/';
 fs.mkdirSync(out, { recursive: true });
@@ -38,7 +46,9 @@ const heading = {
 };
 const confirmed = { en: 'Confirmed:', nl: 'Bevestigd:', fi: 'Vahvistettu:', de: 'Bestätigt:', sv: 'Bekräftat:' };
 
-const browser = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-position=40,40', '--window-size=1400,950'] });
+const launchOpts = { headless: false, args: ['--window-position=40,40', '--window-size=1400,950'] };
+if (process.platform === 'win32') launchOpts.channel = 'msedge';
+const browser = await chromium.launch(launchOpts);
 for (const [size, options] of [
   ['wide', { viewport: { width: 1360, height: 860 } }],
   ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
