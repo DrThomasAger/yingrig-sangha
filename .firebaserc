@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "yingrig-sangha-cloud",
+    "production": "yingrig-sangha-cloud"
+  }
+}

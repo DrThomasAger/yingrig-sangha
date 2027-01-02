@@ -1,0 +1,17 @@
+.git/
+.gitignore
+.github/
+.env*
+.dev.vars
+.wrangler/
+.backup-dist/
+.backups-out/
+data/
+node_modules/
+worker/test/screens/
+worker/test/screens-pages/
+worker/test/screens-phone/
+*.log
+*.map
+*.d.ts
+*.tsbuildinfo
